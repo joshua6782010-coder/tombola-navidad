@@ -185,8 +185,8 @@ const fireLight = new THREE.PointLight(0x5ab4ff, 14, 7, 1.5); fireLight.position
 const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ color: 0x0d1024, roughness: 0.55, metalness: 0.2 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
-async function loadModel() { // glTF en JSON con el binario en base64 → GLB en memoria
-  const j = await (await fetch('caliz.json')).json();
+async function loadModel(url = 'caliz.json') { // glTF en JSON con el binario en base64 → GLB en memoria
+  const j = await (await fetch(url)).json();
   const bin = Uint8Array.from(atob(j.buffers[0].uri.split(',')[1]), c => c.charCodeAt(0));
   delete j.buffers[0].uri;
   const js = new TextEncoder().encode(JSON.stringify(j));
@@ -201,6 +201,19 @@ loadModel().then(g => {
   g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   scene.add(g.scene); $('#load').remove();
 }).catch(() => { $('#load').textContent = 'No se pudo cargar el cáliz 3D'; });
+
+// ---------- castillo mágico navideño al fondo (modelo propio en Blender) ----------
+const castle = new THREE.Group(); castle.position.set(0.4, -1.6, -27); castle.scale.setScalar(0.6); scene.add(castle);
+loadModel('castillo.json').then(g => {
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const m = o.material; m.fog = false;
+    if (m.emissive && m.emissive.getHex() > 0) m.emissiveIntensity = /Ventana/.test(m.name) ? 3.2 : 5;
+    else { m.color.multiplyScalar(/Nieve/.test(m.name) ? 0.55 : 0.4); m.envMapIntensity = 0.25; }
+  });
+  castle.add(g.scene);
+}).catch(() => {});
+
 
 // ---------- fuego (partículas en shader) ----------
 const fireU = { uTime: { value: 0 }, uPower: { value: 1 }, uHeat: { value: 0 }, uProj: { value: 600 } };
@@ -258,6 +271,16 @@ const glowTex = (() => { const c = document.createElement('canvas'); c.width = c
   g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x4aa8ff, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false }));
 halo.position.set(0, RIM_Y + 0.3, 0); halo.scale.set(1.8, 1.8, 1); scene.add(halo);
+{ // luna y bruma al pie del peñasco
+  const moonM = new THREE.Mesh(new THREE.CircleGeometry(1.5, 48), new THREE.MeshBasicMaterial({ color: 0xfff6dc, fog: false }));
+  moonM.position.set(-15, 15, -44); scene.add(moonM);
+  const mg = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x9fb6ff, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  mg.position.copy(moonM.position); mg.scale.set(16, 16, 1); scene.add(mg);
+  const c = document.createElement('canvas'); c.width = 4; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128);
+  g.addColorStop(0, 'rgba(20,26,60,0)'); g.addColorStop(.55, 'rgba(20,26,60,.85)'); g.addColorStop(1, 'rgba(12,16,40,1)'); x.fillStyle = g; x.fillRect(0, 0, 4, 128);
+  const mist = new THREE.Mesh(new THREE.PlaneGeometry(120, 9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, fog: false }));
+  mist.position.set(0, -2.2, -21); scene.add(mist);
+}
 
 // ---------- velas flotantes ----------
 const CANDLES = 16, candles = [];
