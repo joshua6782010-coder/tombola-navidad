@@ -124,7 +124,7 @@ aside h3{margin:0 4px 6px;font:500 14px Outfit;color:var(--mute)}
   <select id="jname" required></select>
   <label for="jphone">Tu WhatsApp</label>
   <input id="jphone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="55 1234 5678" required>
-  <p class="fine">Tu número y tu resultado se guardan solo para ti: nadie más los puede ver, ni quien organiza. Solo puedes girar una vez.</p>
+  <p class="fine">Tu número y tu resultado no se le muestran a nadie más en la página. Solo puedes girar una vez.</p>
   <button id="jgo" class="gold" type="submit">Entrar</button>
   <p id="jerr" class="err" aria-live="polite"></p>
   <button id="jskip" type="button" class="ghost">Solo quiero mirar</button>
@@ -147,7 +147,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const NAMES = ["Eduardo","Bárbara Villafán","Jorge Martínez","Ricardo Cole","Raymundo García","Jared","Paola Santana","Georgina Peralta","Natalia Piña","Jessica Aguilar","Esmeralda Casasola","Diana Rivera","Alejandro","Dulce Casas","Julián","Michelle","Ditter","Norma Chávez","Josué","Valeria","Celia","Laura","Uriel Arévalo","Miguel Taboada"];
 // Configuración web de Firebase (no es secreta: la protección está en firestore.rules)
-const FIREBASE = { apiKey: "", authDomain: "", projectId: "", appId: "" };
+const FIREBASE = { apiKey: "AIzaSyAGQQxSHhoiSHQ2TvNrjsio98eEgPGMKqA", authDomain: "tombola-navidad.firebaseapp.com", projectId: "tombola-navidad", storageBucket: "tombola-navidad.firebasestorage.app", messagingSenderId: "516754937934", appId: "1:516754937934:web:9e52335370930fe4604b1f" };
 const COLORS = ["#a8101c","#d4a043","#11553a","#ece6da"];
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -531,7 +531,7 @@ $('#jform').onsubmit = async e => {
       if (cur.inscritos.includes(name)) throw { code: 'taken' };
       return { mine: { name, phone, at: Date.now() }, next: { ...cur, inscritos: [...cur.inscritos, name] } };
     });
-    me = r.mine; apply(r.next);
+    me = r.mine; apply(r.next); $('#jerr').textContent = '';
     $('#join').classList.remove('on');
   } catch (err) {
     $('#jerr').textContent = err && err.code === 'taken' ? 'Ese nombre ya está registrado. Si eres tú, entra desde el mismo celular o navegador donde te registraste.' :
