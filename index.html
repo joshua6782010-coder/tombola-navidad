@@ -119,10 +119,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   <select id="jname" class="reg"></select>
   <label for="jphone" class="reg">Tu WhatsApp</label>
   <input id="jphone" class="reg" type="tel" inputmode="numeric" autocomplete="tel" placeholder="55 1234 5678">
-  <label for="g1">¿Qué te gustaría recibir? (hasta 3 ideas)</label>
-  <input id="g1" maxlength="80" placeholder="Idea 1 (obligatoria)">
-  <input id="g2" maxlength="80" placeholder="Idea 2 (opcional)">
-  <input id="g3" maxlength="80" placeholder="Idea 3 (opcional)">
+  <label for="g1">¿Qué te gustaría recibir? Escribe 3 ideas</label>
+  <input id="g1" maxlength="80" placeholder="Idea 1">
+  <input id="g2" maxlength="80" placeholder="Idea 2">
+  <input id="g3" maxlength="80" placeholder="Idea 3">
   <div class="alert" role="note">⚠️ <b>Importante:</b> el regalo es de <b>mínimo $300 pesos</b>. Escribe ideas de ese monto o más. Tus ideas le aparecerán a la persona que te toque.</div>
   <p class="fine reg">Tu número y tu resultado no se le muestran a nadie más. Solo puedes consultar al cáliz una vez.</p>
   <button id="jgo" class="gold" type="submit">Entrar</button>
@@ -595,7 +595,7 @@ $('#jform').onsubmit = async e => {
   e.preventDefault();
   const gustos = cleanG([$('#g1').value, $('#g2').value, $('#g3').value]);
   if (editMode) {
-    if (!gustos.length) return $('#jerr').textContent = 'Escribe al menos una idea de regalo.';
+    if (gustos.length < 3) return $('#jerr').textContent = 'Escribe tus 3 ideas de regalo.';
     $('#jgo').disabled = true; $('#jerr').textContent = 'Guardando…';
     try {
       if (fb) {
@@ -610,7 +610,7 @@ $('#jform').onsubmit = async e => {
   const name = $('#jname').value, phone = normPhone($('#jphone').value);
   if (!NAMES.includes(name)) return $('#jerr').textContent = 'Elige tu nombre de la lista.';
   if (!phone) return $('#jerr').textContent = 'Escribe tu WhatsApp a 10 dígitos.';
-  if (!gustos.length) return $('#jerr').textContent = `Escribe al menos una idea de regalo (mínimo ${MIN} pesos).`;
+  if (gustos.length < 3) return $('#jerr').textContent = `Escribe tus 3 ideas de regalo (mínimo ${MIN} pesos cada una).`;
   $('#jgo').disabled = true; $('#jerr').textContent = 'Guardando…';
   try {
     const r = await txn(cur => {
