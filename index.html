@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tómbola Navideña</title>
+<meta name="claude:search" content="Tómbola navideña en 3D para el intercambio de regalos: cada persona elige su nombre, deja su WhatsApp y gira su propia tómbola de latón para descubrir en secreto a quién le regala, sin repetir. Todos ven los giros en vivo, pero solo quien gira ve el nombre. Estilo amigo secreto o santa secreto, con esferas de adorno navideño en verde pino, latón y rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fiesta de oficina, cálida, un poco de teatro de feria.
+   IDEA: la tómbola de latón de una kermés navideña, sobre terciopelo verde pino.
+   PICTURE: la jaula 3D girando a pantalla completa, esferas con nombres que caen y ruedan.
+   COLOUR and TYPE: pino profundo, latón, rojo laca; Fraunces para nombres, Outfit para la interfaz.
+   LAYOUT: escena completa; título arriba izq., participantes a la derecha, botón abajo al centro. */
+:root{color-scheme:dark;--pine:#0b2a20;--pine2:#123c2e;--brass:#e2b25c;--red:#c8202f;--ivory:#f4ead6;--mute:#a9c2b4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 35%,#1a5440 0%,var(--pine2) 38%,var(--pine) 72%,#06170f 100%);color:var(--ivory);font:16px/1.5 Outfit,system-ui,sans-serif;overflow:hidden}
+#bokeh{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#bokeh i{position:absolute;border-radius:50%;filter:blur(10px);opacity:.0;animation:tw 6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.08}50%{opacity:.4}}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+header{position:fixed;top:clamp(16px,3vw,32px);left:clamp(16px,3vw,36px);z-index:5;max-width:min(420px,60vw)}
+header p{margin:0 0 4px;color:var(--brass);font-weight:500;font-size:15px}
+h1{margin:0;font:600 clamp(34px,5vw,52px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.01em}
+#live{margin-top:10px;font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+#live b{width:8px;height:8px;border-radius:50%;background:#5fdc8f;box-shadow:0 0 10px #5fdc8f;animation:tw 2s infinite}
+aside{position:fixed;top:clamp(16px,3vw,32px);right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);width:250px;z-index:5;display:flex;flex-direction:column;background:rgba(6,24,17,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(226,178,92,.22);border-radius:18px;padding:16px 14px}
+aside h2{margin:0 4px 2px;font:600 20px/1.2 Fraunces,serif}
+.sub{margin:0 4px 8px;font-size:14px;color:var(--mute)}
+@keyframes pin{from{opacity:0;transform:translateX(14px)}}
+#list li.me{outline:1px solid rgba(226,178,92,.5)}
+#list li .n.ins{background:rgba(244,234,214,.14);color:var(--ivory)}
+.ghost{background:none;border:1px solid rgba(244,234,214,.25);color:var(--ivory);border-radius:30px;padding:9px 18px;font:500 14px Outfit;cursor:pointer;min-height:44px;margin-top:10px}
+.gold{appearance:none;border:0;cursor:pointer;font:600 17px Outfit;color:#2a1405;padding:13px 28px;min-height:48px;border-radius:30px;background:linear-gradient(180deg,#ffe3a1,#e2b25c 45%,#b9822d)}
+#mine{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 22px;border-radius:18px;background:rgba(6,24,17,.7);border:1px solid rgba(226,178,92,.45);backdrop-filter:blur(10px)}
+#mine[hidden]{display:none}
+#mine small{color:var(--brass);font-size:14px}#mine b{font:500 italic 30px/1.1 Fraunces,serif}
+#mine a,.wa{color:#8ff0b0;font-size:14px;font-weight:500}
+.wa.big{display:inline-block;margin:0 0 6px;padding:10px 20px;border-radius:30px;background:#1f8f4e;color:#fff;text-decoration:none;font-size:15px}
+.wa.big[hidden]{display:none}
+#note{margin:0 0 12px;color:var(--mute);font-size:15px}
+.modal{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:rgba(3,14,9,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal .in{width:min(420px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;padding:26px 24px 18px;border-radius:24px;background:radial-gradient(120% 120% at 50% 0%,#1c523c,#06180f);border:1px solid rgba(226,178,92,.45);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal .in.wide{width:min(720px,100%)}
+.modal h2{margin:0 0 6px;font:600 30px/1.1 Fraunces,serif}
+.modal label{font-size:14px;color:var(--mute);margin:10px 0 4px}
+.modal select,.modal input[type=tel]{font:16px Outfit;padding:12px 14px;border-radius:12px;border:1px solid rgba(244,234,214,.25);background:rgba(255,255,255,.06);color:var(--ivory);min-height:48px}
+.modal select option{color:#111}
+.modal .gold{margin-top:16px}
+.fine{font-size:13px;color:var(--mute);margin:6px 0 0}.err{min-height:20px;color:#ffb3a8;font-size:14px;margin:8px 0 0}
+.mut{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid rgba(226,178,92,.15);white-space:nowrap}th{color:var(--brass);font-weight:500}
+.rz{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-size:14px}.rz .ghost{margin:0}
+aside h3{margin:0 4px 6px;font:500 14px Outfit;color:var(--mute)}
+#list{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;scrollbar-width:thin}
+#list li{animation:pin .5s}
+#list li{display:flex;align-items:center;gap:10px;padding:4px 6px;border-radius:10px;font-size:14px;transition:background .4s,color .4s,opacity .4s}
+#list li .dot{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset -2px -3px 4px rgba(0,0,0,.35),inset 2px 2px 3px rgba(255,255,255,.35)}
+#list li .n{margin-left:auto;font:600 13px Outfit;color:var(--pine);background:var(--brass);border-radius:20px;padding:1px 8px;white-space:nowrap}
+#list li.out{color:var(--brass);background:rgba(226,178,92,.08)}
+#list li.out .dot{opacity:.35}
+#dock{position:fixed;left:50%;bottom:clamp(18px,4vh,40px);transform:translateX(calc(-50% - 125px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:92vw}
+#spin{appearance:none;border:0;cursor:pointer;font:600 19px Outfit;color:#2a1405;padding:16px 34px;min-height:56px;border-radius:40px;background:linear-gradient(180deg,#ffe3a1,#e2b25c 45%,#b9822d);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 #fff6d8,inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .15s ease,filter .2s}
+#spin:hover{filter:brightness(1.06)}#spin:active{transform:scale(.97)}
+#spin:disabled{filter:grayscale(.6) brightness(.7);cursor:default}
+#spin:focus-visible,#reset:focus-visible,.ghost:focus-visible,.gold:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+#reset{background:none;border:0;color:var(--mute);font:500 14px Outfit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+#status{font-size:15px;color:var(--mute);text-align:center}
+#card{position:fixed;inset:0;z-index:7;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .5s}
+#card.on{opacity:1;pointer-events:auto}
+#card .in{text-align:center;padding:34px clamp(24px,5vw,60px) 28px;border-radius:26px;background:radial-gradient(120% 120% at 50% 0%,rgba(28,82,60,.92),rgba(6,24,17,.94));border:1px solid rgba(226,178,92,.5);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(16px) scale(.94);transition:transform .7s cubic-bezier(.2,1.4,.4,1);max-width:92vw}
+#card.on .in{transform:none}
+#card small{display:block;color:var(--brass);font-size:16px;font-weight:500}
+#card .who em{display:block;font:italic 500 .5em Fraunces,serif;-webkit-text-fill-color:var(--brass);margin:4px 0}
+#card .who span{display:block}
+#card .who{font:500 italic clamp(36px,7vw,72px)/1.05 Fraunces,serif;margin:8px 0 14px;text-wrap:balance;background:linear-gradient(180deg,#fff7df,#e9c27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#card button{margin-top:6px;background:rgba(255,255,255,.08);border:1px solid rgba(244,234,214,.25);color:var(--ivory);border-radius:30px;padding:10px 22px;font:500 15px Outfit;cursor:pointer;min-height:44px}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:4;color:var(--mute);font-size:15px}
+@media(max-width:760px){
+ aside{top:auto;left:auto;right:12px;bottom:auto;top:clamp(16px,3vw,32px);width:auto;height:auto;padding:8px 12px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 10px;max-width:46vw}
+ aside h2{font-size:15px;margin:0}aside .sub{margin:0;font-size:13px}#list{display:none}#adminBtn{margin:4px 0 0;min-height:36px;padding:6px 12px;font-size:13px}
+ header{max-width:50vw}h1{font-size:30px}
+ #dock{transform:translateX(-50%);bottom:16px}
+
+}
+@media(prefers-reduced-motion:reduce){#bokeh i,#live b{animation:none}}
+</style>
+</head>
+<body>
+<div id="bokeh"></div>
+<canvas id="gl"></canvas>
+<div id="load">Armando la tómbola…</div>
+<header>
+  <p>Sorteo navideño 2026</p>
+  <h1>La Tómbola</h1>
+  <div id="live" hidden><b></b><span id="peers"></span></div>
+</header>
+<aside>
+  <h2>Intercambio</h2>
+  <p id="pcount" class="sub"></p>
+  <ul id="list"></ul>
+  <button id="adminBtn" class="ghost" hidden>Panel de quien organiza</button>
+</aside>
+<div id="dock">
+  <div id="mine" hidden><small>Le regalas a</small><b id="mineName"></b><a id="mineWa" target="_blank" rel="noopener">Enviarlo a mi WhatsApp</a></div>
+  <button id="spin" hidden>Girar la tómbola</button>
+  <div id="status">Conectando con el sorteo…</div>
+</div>
+<div id="card" role="dialog" aria-live="polite"><div class="in">
+  <small id="ord"></small>
+  <div class="who" id="who"></div>
+  <p id="note"></p>
+  <a id="cardWa" class="wa big" target="_blank" rel="noopener" hidden>Enviarlo a mi WhatsApp</a>
+  <button id="close">Seguir viendo la tómbola</button>
+</div></div>
+<div id="join" class="modal" role="dialog" aria-labelledby="jt"><form id="jform" class="in">
+  <h2 id="jt">¿Quién eres?</h2>
+  <p class="sub">Elige tu nombre y deja tu WhatsApp. Después gira tu tómbola: solo tú verás a quién le regalas.</p>
+  <label for="jname">Tu nombre</label>
+  <select id="jname" required></select>
+  <label for="jphone">Tu WhatsApp</label>
+  <input id="jphone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="55 1234 5678" required>
+  <p class="fine">Tu número y tu resultado se guardan solo para ti: nadie más los puede ver, ni quien organiza. Solo puedes girar una vez.</p>
+  <button id="jgo" class="gold" type="submit">Entrar</button>
+  <p id="jerr" class="err" aria-live="polite"></p>
+  <button id="jskip" type="button" class="ghost">Solo quiero mirar</button>
+</form></div>
+<div id="admin" class="modal" role="dialog" aria-labelledby="at"><div class="in wide">
+  <h2 id="at">Panel de quien organiza</h2>
+  <p class="sub">Solo ves cuántos van. Nadie, ni siquiera tú, ve quién se registró ni a quién le tocó a quién: cada persona solo ve su propio nombre y su resultado.</p>
+  <div class="scroll"><table><thead><tr><th>Avance</th><th></th></tr></thead><tbody id="atable"></tbody></table></div>
+  <div class="rz"><label><input type="checkbox" id="rconfirm"> Borrar todos los giros (las inscripciones se quedan)</label><button id="reset" type="button" class="ghost">Reiniciar giros</button></div>
+  <p id="rmsg" class="fine" aria-live="polite"></p>
+  <button id="aclose" type="button" class="gold">Cerrar</button>
+</div></div>
+<canvas id="fx"></canvas>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const NAMES = ["Eduardo","Bárbara Villafán","Jorge Martínez","Ricardo Cole","Raymundo García","Jared","Paola Santana","Georgina Peralta","Natalia Piña","Jessica Aguilar","Esmeralda Casasola","Diana Rivera","Alejandro","Dulce Casas","Julián","Michelle","Ditter","Norma Chávez","Josué","Valeria","Celia","Laura","Uriel Arévalo","Miguel Taboada"];
+// Configuración web de Firebase (no es secreta: la protección está en firestore.rules)
+const FIREBASE = { apiKey: "", authDomain: "", projectId: "", appId: "" };
+const COLORS = ["#a8101c","#d4a043","#11553a","#ece6da"];
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- bokeh de luces navideñas ----------
+{ let h = ''; for (let i = 0; i < 26; i++) { const s = 20 + Math.random() * 70, c = ['#ffd27a', '#ff5a5a', '#fff2d0', '#9fe3b5'][i % 4];
+  h += `<i style="left:${Math.random()*100}%;top:${Math.random()*70}%;width:${s}px;height:${s}px;background:${c};animation-delay:${-Math.random()*6}s"></i>`; }
+  $('#bokeh').innerHTML = h; }
+
+// ---------- estado compartido ----------
+let state = { round: 0, startAt: 0, giver: null, inscritos: [], givers: [], taken: [] };
+let seenRound = -1, canSpin = false, shared = false, busy = false;
+
+// ---------- three ----------
+const canvas = $('#gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.9;
+const cam = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+const TARGET = new THREE.Vector3(0, 1.2, 0);
+scene.add(new THREE.HemisphereLight(0xfff1d6, 0x0b2a20, 0.6));
+const key = new THREE.DirectionalLight(0xffe2b0, 2.4); key.position.set(3, 6, 4); key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.PointLight(0xff6a4a, 6, 10); rim.position.set(-3, 2.5, -2.5); scene.add(rim);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.ShadowMaterial({ opacity: 0.45 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+const drum = new THREE.Group(); drum.position.set(0, 1.6, 0); scene.add(drum);
+const C = drum.position;
+
+// el modelo viaja como JSON con el binario en base64; se arma un GLB en memoria (sin fetch a data:)
+async function loadModel() {
+  const j = await (await fetch('tombola.json')).json();
+  const bin = Uint8Array.from(atob(j.buffers[0].uri.split(',')[1]), c => c.charCodeAt(0));
+  delete j.buffers[0].uri;
+  let js = new TextEncoder().encode(JSON.stringify(j));
+  const jl = Math.ceil(js.length / 4) * 4, bl = Math.ceil(bin.length / 4) * 4;
+  const out = new Uint8Array(12 + 8 + jl + 8 + bl), dv = new DataView(out.buffer);
+  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, out.length, true);
+  dv.setUint32(12, jl, true); dv.setUint32(16, 0x4E4F534A, true); out.fill(0x20, 20, 20 + jl); out.set(js, 20);
+  dv.setUint32(20 + jl, bl, true); dv.setUint32(24 + jl, 0x004E4942, true); out.set(bin, 28 + jl);
+  return new Promise((res, rej) => new GLTFLoader().parse(out.buffer, '', res, rej));
+}
+loadModel().then(g => {
+  g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  const d = g.scene.getObjectByName('Drum'), k = g.scene.getObjectByName('Crank'), s = g.scene.getObjectByName('Stand');
+  for (const o of [d, k]) { o.position.set(0, 0, 0); drum.add(o); }
+  scene.add(s);
+  $('#load').remove();
+}).catch(() => { $('#load').textContent = 'No se pudo cargar el modelo 3D'; });
+
+// esferas
+// cada esfera es un adorno navideño: fondo laqueado, motivo (copos, zigzag o rayas), filetes dorados y banda con el nombre
+const ORN = [ // base, motivo, banda, texto
+  ['#a8101c', '#f2c86c', '#fbf3e2', '#8e0d18'],
+  ['#d4a043', '#a8101c', '#123f2c', '#fbf3e2'],
+  ['#11553a', '#f2c86c', '#fbf3e2', '#11553a'],
+  ['#ece6da', '#b3121f', '#a8101c', '#fbf3e2'],
+];
+function flake(x, cx, cy, r) {
+  x.save(); x.translate(cx, cy); x.lineCap = 'round';
+  for (let k = 0; k < 6; k++) {
+    x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -r);
+    x.moveTo(0, -r * .55); x.lineTo(-r * .28, -r * .8); x.moveTo(0, -r * .55); x.lineTo(r * .28, -r * .8); x.stroke();
+  }
+  x.restore();
+}
+function ballTex(name, i) {
+  const [base, deco, band, ink] = ORN[i % 4], kind = Math.floor(i / 4) % 3;
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, base); g.addColorStop(.5, base); g.addColorStop(1, '#00000055');
+  x.fillStyle = base; x.fillRect(0, 0, 1024, 512); x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+  x.strokeStyle = deco; x.fillStyle = deco;
+  if (kind === 0) { // copos de nieve
+    x.lineWidth = 5;
+    for (let row = 0; row < 2; row++) for (let k = 0; k < 8; k++) {
+      const cy = row ? 420 : 92, cx = k * 128 + (row ? 64 : 0) + 32;
+      flake(x, cx, cy, 34); flake(x, cx + 64, cy + (row ? -36 : 36), 14);
+    }
+  } else if (kind === 1) { // zigzag y puntos
+    x.lineWidth = 9; x.lineJoin = 'round';
+    for (const y0 of [118, 394]) { x.beginPath(); for (let k = 0; k <= 32; k++) x.lineTo(k * 32, y0 + (k % 2 ? -22 : 22)); x.stroke(); }
+    for (let k = 0; k < 16; k++) for (const y0 of [52, 460]) { x.beginPath(); x.arc(k * 64 + 32, y0, 9, 0, 7); x.fill(); }
+  } else { // rayas de bastón
+    x.lineWidth = 16;
+    for (let k = -8; k < 40; k++) { x.beginPath(); x.moveTo(k * 40, 150); x.lineTo(k * 40 + 70, 0); x.stroke(); x.beginPath(); x.moveTo(k * 40, 512); x.lineTo(k * 40 + 70, 362); x.stroke(); }
+  }
+  for (let k = 0; k < 900; k++) { x.fillStyle = `rgba(255,240,200,${Math.random() * .35})`; x.fillRect(Math.random() * 1024, Math.random() * 512, 2, 2); } // brillo
+  x.fillStyle = band; x.fillRect(0, 186, 1024, 140);
+  x.fillStyle = '#e9bd62'; for (const y of [172, 182, 326, 336]) x.fillRect(0, y, 1024, y % 10 ? 4 : 7); // filetes dorados
+  const first = name.split(' ')[0].toUpperCase();
+  x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
+  let f = 104; do { x.font = `600 ${f}px Outfit, sans-serif`; f -= 4; } while (x.measureText(first).width > 340);
+  for (const cx of [256, 768]) { x.fillText(first, cx, 260); x.fillText('✦', cx - 230, 258); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+// tapa y argolla de latón de cada adorno
+const capGeo = new THREE.CylinderGeometry(0.04, 0.046, 0.05, 20), ringGeo = new THREE.TorusGeometry(0.02, 0.006, 8, 20);
+const capMat = new THREE.MeshStandardMaterial({ color: 0xe2b25c, metalness: 1, roughness: 0.25 });
+const BR = 0.15, RIN = 0.94, HALF = 0.62;
+const geo = new THREE.SphereGeometry(BR, 40, 24);
+const balls = [...NAMES, '?'].map((n, i) => {
+  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: ballTex(n, i), metalness: 0.3, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 }));
+  const cap = new THREE.Mesh(capGeo, capMat); cap.position.y = BR - 0.005; m.add(cap);
+  const ring = new THREE.Mesh(ringGeo, capMat); ring.position.y = BR + 0.04; m.add(ring);
+  m.castShadow = true; scene.add(m);
+  return { name: n, mystery: n === '?', mesh: m, p: new THREE.Vector3(), v: new THREE.Vector3(), q: m.quaternion, active: true, kin: false };
+});
+function placeBalls() {
+  balls.forEach((b, i) => {
+    b.active = !b.mystery; b.kin = false; b.mesh.visible = b.active; b.mesh.scale.setScalar(1);
+    const a = i * 2.4, r = 0.25 + (i % 4) * 0.15;
+    b.p.set(-0.45 + (i % 5) * 0.22, -0.2 + Math.sin(a) * r * 0.6, Math.cos(a) * r).add(C); b.v.set(0, 0, 0);
+  });
+}
+placeBalls();
+
+// física en el marco del mundo; la jaula es un cilindro que arrastra a las esferas por fricción
+const tmp = new THREE.Vector3(), ax = new THREE.Vector3(), dq = new THREE.Quaternion();
+function physics(dt, w) {
+  const act = balls.filter(b => b.active && !b.kin);
+  for (const b of act) {
+    b.v.y -= 9.8 * dt; b.v.multiplyScalar(1 - 0.15 * dt);
+    b.p.addScaledVector(b.v, dt);
+    const ry = b.p.y - C.y, rz = b.p.z - C.z, r = Math.hypot(ry, rz), lim = RIN - BR;
+    if (r > lim) {
+      const ny = ry / r, nz = rz / r; b.p.y = C.y + ny * lim; b.p.z = C.z + nz * lim;
+      const vn = b.v.y * ny + b.v.z * nz;
+      if (vn > 0) { b.v.y -= 1.4 * vn * ny; b.v.z -= 1.4 * vn * nz; }
+      const wt = w * lim, ty = -nz, tz = ny; // velocidad de la pared (sentido de giro)
+      const vt = b.v.y * ty + b.v.z * tz, d = (wt - vt) * Math.min(1, 9 * dt);
+      b.v.y += d * ty; b.v.z += d * tz;
+      if (Math.abs(w) > 2 && Math.random() < 6 * dt) { b.v.x += (Math.random() - .5) * 2.5; b.v.y -= ny * Math.random() * 1.5; b.v.z -= nz * Math.random() * 1.5; } // golpe de varilla
+    }
+    const hx = HALF - BR; if (Math.abs(b.p.x) > hx) { b.p.x = Math.sign(b.p.x) * hx; b.v.x *= -0.5; }
+  }
+  for (let i = 0; i < act.length; i++) for (let j = i + 1; j < act.length; j++) {
+    const A = act[i], B = act[j]; tmp.subVectors(B.p, A.p); const d = tmp.length();
+    if (d < 2 * BR && d > 1e-5) {
+      tmp.divideScalar(d); const o = (2 * BR - d) / 2; A.p.addScaledVector(tmp, -o); B.p.addScaledVector(tmp, o);
+      const rv = (B.v.x - A.v.x) * tmp.x + (B.v.y - A.v.y) * tmp.y + (B.v.z - A.v.z) * tmp.z;
+      if (rv < 0) { const k = -0.75 * rv; A.v.addScaledVector(tmp, -k); B.v.addScaledVector(tmp, k); }
+    }
+  }
+  for (const b of act) { // rodar
+    ax.set(0, b.p.y - C.y, b.p.z - C.z).normalize().cross(b.v); const s = ax.length();
+    if (s > 1e-4) { dq.setFromAxisAngle(ax.divideScalar(s), -s * dt / BR); b.q.premultiply(dq); }
+    b.mesh.position.copy(b.p);
+  }
+}
+
+// ---------- animación del sorteo ----------
+let anim = null, angle = 0, idleW = 0.35;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+function omegaAt(t) { // rad/s
+  if (t < 1.2) return idleW + (6.2 - idleW) * ease(t / 1.2);
+  if (t < 4.2) return 6.2;
+  if (t < 5.8) return 6.2 * (1 - ease((t - 4.2) / 1.6));
+  return 0;
+}
+const bez = (a, b, c, t) => new THREE.Vector3().copy(a).multiplyScalar((1 - t) ** 2).addScaledVector(b, 2 * (1 - t) * t).addScaledVector(c, t * t);
+// tiempos: cada esfera sale 1 s después de la anterior; luego todas suben juntas a cámara
+const tOut = k => 5.4 + k * 1.0, tUp = n => tOut(n - 1) + 1.8, DUR = n => tUp(n) + 1.7;
+function startAnim(s, elapsed) {
+  placeBalls();
+  const bs = [balls.find(x => x.name === s.show) || balls.find(x => x.mystery)];
+  for (const b of bs) { b.active = true; b.mesh.visible = true; }
+  anim = { s, t0: performance.now() / 1000 - elapsed, balls: bs, from: [], up: [], revealed: false, dur: DUR(bs.length) };
+  hideCard(); render(); busy = true; updateDock();
+}
+const P_IN = new THREE.Vector3(0, 1.0, 0.45), P_OUT = new THREE.Vector3(0, 0.82, 0.78), P_TRAY = new THREE.Vector3(0, 0.44, 1.38);
+function runAnim(t) {
+  const n = anim.balls.length, T = tUp(n);
+  const camQ = new THREE.Quaternion().setFromRotationMatrix(cam.matrixWorld);
+  const fwd = new THREE.Vector3().copy(TARGET).sub(cam.position).normalize(), right = new THREE.Vector3(1, 0, 0).applyQuaternion(camQ);
+  anim.balls.forEach((b, k) => {
+    const t0 = tOut(k), off = (k - (n - 1) / 2);
+    if (t < t0) return;
+    if (!b.kin) { b.kin = true; anim.from[k] = b.p.clone(); }
+    const from = anim.from[k], tray = P_TRAY.clone().add(new THREE.Vector3(off * 0.3, 0, 0));
+    let p;
+    if (t < t0 + 0.8) p = bez(from, new THREE.Vector3(0, from.y - 0.2, 0.1), P_IN, ease((t - t0) / 0.8));
+    else if (t < t0 + 1.7) { const u = (t - t0 - 0.8) / 0.9; p = bez(P_IN, P_OUT, tray, u * u); b.q.premultiply(dq.setFromAxisAngle(ax.set(1, 0, 0), 0.25)); }
+    else if (t < T) { p = tray; }
+    else {
+      const u = ease(Math.min(1, (t - T) / 1.3));
+      const close = cam.position.clone().addScaledVector(fwd, 2.4).addScaledVector(right, off * 0.42).add(new THREE.Vector3(0, 0.08, 0));
+      p = new THREE.Vector3().lerpVectors(tray, close, u); p.y += Math.sin(u * Math.PI) * (0.5 + k * 0.12);
+      b.q.slerp(camQ, Math.min(1, u * 1.4) * 0.25);
+      b.mesh.scale.setScalar(1 + u * 0.55);
+    }
+    b.p.copy(p); b.mesh.position.copy(p);
+  });
+  if (t >= anim.dur - 0.6 && !anim.revealed) { anim.revealed = true; reveal(anim.s, true); }
+  if (t >= anim.dur) { for (const b of anim.balls) { b.active = false; b.mesh.visible = false; } anim = null; busy = false; updateDock(); }
+}
+
+// ---------- confeti ----------
+const fx = $('#fx'), fc = fx.getContext('2d'); let bits = [];
+function confetti() {
+  if (reduce) return;
+  const W = innerWidth, H = innerHeight;
+  for (let i = 0; i < 180; i++) bits.push({ x: W / 2, y: H * 0.45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 15 - 4, r: Math.random() * 6, vr: (Math.random() - .5) * .3, w: 6 + Math.random() * 8, h: 4 + Math.random() * 5, c: ['#e2b25c', '#c8202f', '#f4ead6', '#3fae74', '#ffd98a'][i % 5], life: 1 });
+}
+function drawFx() {
+  fx.width !== innerWidth * devicePixelRatio && (fx.width = innerWidth * devicePixelRatio, fx.height = innerHeight * devicePixelRatio);
+  fc.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); fc.clearRect(0, 0, innerWidth, innerHeight);
+  bits = bits.filter(p => p.y < innerHeight + 40);
+  for (const p of bits) { p.vy += 0.32; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    fc.save(); fc.translate(p.x, p.y); fc.rotate(p.r); fc.scale(1, Math.cos(p.r * 3)); fc.fillStyle = p.c; fc.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); fc.restore(); }
+}
+
+// ---------- nieve ----------
+const snowN = 380, sg = new THREE.BufferGeometry(), sp = new Float32Array(snowN * 3);
+for (let i = 0; i < snowN; i++) { sp[i * 3] = (Math.random() - .5) * 14; sp[i * 3 + 1] = Math.random() * 7; sp[i * 3 + 2] = (Math.random() - .5) * 10 - 1; }
+sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+const sc = document.createElement('canvas'); sc.width = sc.height = 64; { const x = sc.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }
+const snow = new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.06, map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, opacity: 0.8 }));
+scene.add(snow);
+
+// ---------- cámara y bucle ----------
+const mouse = { x: 0, y: 0 };
+addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+let last = performance.now() / 1000, sm = { x: 0, y: 0 };
+function frame() {
+  const now = performance.now() / 1000, dt = Math.min(1 / 30, now - last); last = now;
+  let w = idleW;
+  if (anim) { const t = now - anim.t0; w = t < 0 ? idleW : omegaAt(t); if (t >= 0) runAnim(t); }
+  angle += w * dt; drum.rotation.x = angle;
+  for (let i = 0; i < 4; i++) physics(dt / 4, w);
+  // cámara
+  const narrow = innerWidth < 760, wide = cam.aspect;
+  const dist = narrow ? 7.2 * Math.max(1, 0.85 / wide) : 6.8 * Math.max(1, 1.25 / wide);
+  sm.x += (mouse.x - sm.x) * 0.04; sm.y += (mouse.y - sm.y) * 0.04;
+  const shiftX = narrow ? 0 : 0.55; // deja espacio al panel derecho
+  const zoom = anim ? Math.min(1, Math.max(0, (now - anim.t0 - 0.2) / 1.5)) * (now - anim.t0 < 6 ? 1 : 1 - Math.min(1, (now - anim.t0 - 6) / 1.5)) : 0;
+  const dd = dist * (1 - 0.12 * ease(zoom));
+  cam.position.set(Math.sin(now * 0.12) * 0.5 + sm.x * 1.6 + shiftX, 2.25 - sm.y * 0.8 + (narrow ? 0.6 : 0), dd);
+  cam.lookAt(TARGET.x + shiftX, TARGET.y + (narrow ? 0.1 : 0), 0);
+  cam.updateMatrixWorld();
+  const a = sg.attributes.position.array;
+  for (let i = 0; i < snowN; i++) { a[i * 3 + 1] -= dt * (0.25 + (i % 7) * 0.05); a[i * 3] += Math.sin(now + i) * dt * 0.08; if (a[i * 3 + 1] < 0) a[i * 3 + 1] = 7; }
+  sg.attributes.position.needsUpdate = true;
+  renderer.render(scene, cam); drawFx();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---------- interfaz ----------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let me = null;            // { name, phone, recibe? } — el registro propio
+let uid = null, isAdmin = false;
+let db = null, room = null, ref = null, myRef = null;
+const spun = n => state.givers.includes(n);
+const waText = (name, recibe) => `🎄 Intercambio navideño 2026\n${name.split(' ')[0]}, te tocó regalarle a: *${recibe}* 🎁\n¡Guárdalo en secreto!`;
+const waLink = (phone, name, recibe) => `https://wa.me/${phone}?text=${encodeURIComponent(waText(name, recibe))}`;
+
+function render() {
+  const n = state.givers.length;
+  $('#pcount').textContent = `${n} de ${NAMES.length} ya giraron`;
+  $('#list').innerHTML = NAMES.map((name, i) => {
+    const mine = me && me.name === name;
+    return `<li class="${mine ? 'me' : ''}"><span class="dot" style="background:${COLORS[i % 4]}"></span><span>${esc(name)}</span>${mine ? '<span class="n">tú</span>' : ''}</li>`;
+  }).join('');
+  const mine = me && spun(me.name) && me.recibe && !(anim && !anim.revealed);
+  $('#mine').hidden = !mine;
+  if (mine) {
+    $('#mineName').textContent = me.recibe;
+    $('#mineWa').href = waLink(me.phone, me.name, me.recibe);
+  }
+  if (isAdmin) renderAdmin();
+}
+function updateDock() {
+  const all = state.givers.length >= NAMES.length;
+  const sp = $('#spin');
+  sp.hidden = false; sp.disabled = busy;
+  if (busy) sp.textContent = 'Girando…';
+  else if (!me) sp.textContent = 'Entrar al intercambio';
+  else if (!spun(me.name)) sp.textContent = `Girar mi tómbola, ${me.name.split(' ')[0]}`;
+  else sp.hidden = true;
+  if (all && !me) sp.hidden = true;
+  $('#adminBtn').hidden = !isAdmin;
+  $('#status').textContent = busy ? (anim && me && anim.s.giver === me.name ? 'Girando tu tómbola…' : 'Alguien está girando…') :
+    all ? '¡Todos ya tienen a quién regalarle!' :
+    !me ? 'Elige tu nombre y deja tu WhatsApp para girar' :
+    spun(me.name) ? 'Ya giraste. Los demás verán sus giros aquí en vivo' :
+    shared ? 'Tu resultado solo lo verás tú' : 'Modo local: solo se ve en esta pantalla';
+}
+function reveal(s, fresh) {
+  const mineNow = me && s.giver === me.name && me.recibe;
+  $('#ord').textContent = mineNow ? 'Tu intercambio navideño' : 'Giro en secreto';
+  $('#who').innerHTML = mineNow ? `<em>le regalas a</em><span>${esc(me.recibe)}</span>` : `<span>Alguien más</span><em>ya sabe a quién le regala</em>`;
+  $('#note').textContent = mineNow ? 'Es secreto: nadie más lo puede ver. Toca el botón para que te llegue a tu WhatsApp.' : 'Quién giró y a quién le tocó solo lo sabe esa persona.';
+  $('#cardWa').hidden = !mineNow;
+  if (mineNow) $('#cardWa').href = waLink(me.phone, me.name, me.recibe);
+  $('#card').classList.add('on'); if (fresh) confetti();
+  render();
+}
+function hideCard() { $('#card').classList.remove('on'); }
+$('#close').onclick = hideCard;
+
+function clean(s) { // datos compartidos: validar todo
+  const list = a => [...new Set((Array.isArray(a) ? a : []).filter(n => NAMES.includes(n)))];
+  return { round: typeof s.round === 'number' ? s.round : 0, startAt: +s.startAt || 0, giver: NAMES.includes(s.giver) ? s.giver : null,
+    inscritos: list(s.inscritos), givers: list(s.givers), taken: list(s.taken) };
+}
+function apply(raw, elapsedOverride) {
+  if (!raw) return;
+  const s = clean(raw), isNew = s.round > seenRound, firstLoad = seenRound === -1;
+  if (s.round < seenRound) return;
+  seenRound = s.round; state = s;
+  const el = elapsedOverride ?? (Date.now() - s.startAt) / 1000;
+  if (isNew && !firstLoad && s.giver && el < DUR(1) && el > -6 || isNew && firstLoad && s.giver && el < DUR(1) && el > 0) {
+    s.show = me && s.giver === me.name && me.recibe ? me.recibe : '?';
+    startAnim(s, el);
+  } else if (!anim) { busy = false; render(); updateDock(); }
+  else render();
+}
+
+// ---------- registro ----------
+function openJoin() {
+  $('#jname').innerHTML = '<option value="">Elige tu nombre…</option>' + NAMES.map(n => `<option>${esc(n)}</option>`).join('');
+  $('#jerr').textContent = ''; $('#join').classList.add('on'); $('#jname').focus();
+}
+$('#jskip').onclick = () => $('#join').classList.remove('on');
+function normPhone(v) {
+  const d = v.replace(/\D/g, '');
+  if (d.length === 10) return '52' + d;
+  if (d.length >= 11 && d.length <= 15) return d;
+  return null;
+}
+let fb = null; // { db, est, mine, runTransaction, doc, setDoc } cuando corre con Firebase
+// fn(cur) es pura: devuelve { next, mine }. Se escribe todo junto o nada.
+async function txn(ttl, fn) {
+  if (fb) {
+    return fb.runTransaction(fb.db, async tx => {
+      const s = await tx.get(fb.est);
+      const r = fn(clean(s.exists() ? s.data() : {}));
+      if (r.mine) tx.set(fb.mine, r.mine);
+      tx.set(fb.est, r.next);
+      return r;
+    });
+  }
+  return withLease(ttl, async cur => {
+    const r = fn(cur);
+    if (r.mine && myRef) await myRef.set(r.mine);
+    if (ref) await ref.set(r.next);
+    if (r.next.giver && r.next.startAt) try { room?.emit('spin', { ...r.next, sentAt: Date.now() }); } catch {}
+    return r;
+  });
+}
+async function withLease(ttl, fn) { // turno exclusivo sobre el estado compartido
+  if (!ref) return fn(state);
+  for (let i = 0; i < 14; i++) {
+    let r; try { r = await ref.acquire({ holder: uid || 'anon', ttlMs: ttl }); } catch (e) { throw e; }
+    if (r.acquired) { const snap = await ref.get(); return fn(clean(snap.exists ? snap.data() : {})); }
+    $('#status').textContent = 'Alguien más está girando, espera unos segundos…';
+    await sleep(1000);
+  }
+  throw { code: 'busy' };
+}
+$('#jform').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('#jname').value, phone = normPhone($('#jphone').value);
+  if (!NAMES.includes(name)) return $('#jerr').textContent = 'Elige tu nombre de la lista.';
+  if (!phone) return $('#jerr').textContent = 'Escribe tu WhatsApp a 10 dígitos.';
+  $('#jgo').disabled = true; $('#jerr').textContent = 'Guardando…';
+  try {
+    const r = await txn(4000, cur => {
+      if (cur.inscritos.includes(name)) throw { code: 'taken' };
+      return { mine: { name, phone, at: Date.now() }, next: { ...cur, inscritos: [...cur.inscritos, name] } };
+    });
+    me = r.mine; apply(r.next);
+    $('#join').classList.remove('on');
+  } catch (err) {
+    $('#jerr').textContent = err && err.code === 'taken' ? 'Ese nombre ya está registrado. Si eres tú, entra desde el mismo celular o navegador donde te registraste.' :
+      err && err.code === 'invalid_argument' ? 'No tienes permiso para inscribirte. Pide a quien organiza acceso de «Colaborador».' :
+      'No se pudo guardar. Intenta de nuevo.';
+  }
+  $('#jgo').disabled = false; updateDock();
+};
+
+// ---------- giro propio ----------
+function pick(pool) { const r = new Uint32Array(1); crypto.getRandomValues(r); return pool[r[0] % pool.length]; }
+async function spin() {
+  if (busy) return;
+  if (!me) return openJoin();
+  if (spun(me.name)) return;
+  busy = true; updateDock();
+  try {
+    const r = await txn(13000, cur => {
+      if (cur.givers.includes(me.name)) throw { code: 'done' };
+      const free = NAMES.filter(n => !cur.taken.includes(n));
+      const left = NAMES.filter(n => !cur.givers.includes(n));
+      let cand = free.filter(n => n !== me.name);
+      // si solo quedan dos por girar y el otro sigue libre, hay que tomarlo (si no, se quedaría consigo mismo)
+      if (left.length === 2) { const h = left.find(n => n !== me.name); if (free.includes(h)) cand = [h]; }
+      if (!cand.length) throw { code: 'none' };
+      const recibe = pick(cand);
+      return { mine: { name: me.name, phone: me.phone, recibe, at: Date.now() },
+        next: { ...cur, round: cur.round + 1, startAt: Date.now() + 900, giver: me.name,
+          inscritos: cur.inscritos.includes(me.name) ? cur.inscritos : [...cur.inscritos, me.name],
+          givers: [...cur.givers, me.name], taken: [...cur.taken, recibe] } };
+    });
+    me = r.mine; busy = false; apply(r.next, -0.9);
+  } catch (err) {
+    busy = false; updateDock();
+    $('#status').textContent = err && err.code === 'done' ? 'Ya giraste: solo se puede una vez.' :
+      err && err.code === 'invalid_argument' ? 'No tienes permiso para girar. Pide acceso de «Colaborador».' :
+      err && err.code === 'busy' ? 'La tómbola está ocupada, intenta de nuevo.' : 'No se pudo girar. Intenta de nuevo.';
+  }
+}
+$('#spin').onclick = spin;
+
+// ---------- panel de quien organiza ----------
+function renderAdmin() {
+  const i = state.inscritos.length, g = state.givers.length;
+  $('#atable').innerHTML = `<tr><td>Inscritos</td><td>${i} de ${NAMES.length}</td></tr><tr><td>Ya giraron</td><td>${g} de ${NAMES.length}</td></tr><tr><td>Faltan por girar</td><td>${NAMES.length - g}</td></tr>`;
+}
+$('#adminBtn').onclick = () => { renderAdmin(); $('#admin').classList.add('on'); };
+$('#aclose').onclick = () => $('#admin').classList.remove('on');
+$('#reset').onclick = async () => {
+  if (!$('#rconfirm').checked) { $('#rmsg').textContent = 'Marca la casilla para confirmar.'; return; }
+  try {
+    await withLease(4000, async cur => {
+      const next = { ...cur, round: cur.round + 1, startAt: 0, giver: null, givers: [], taken: [] };
+      if (ref) await ref.set(next);
+      try { room?.emit('spin', { ...next, sentAt: Date.now() }); } catch {}
+      apply(next);
+    });
+    if (me) me = { name: me.name, phone: me.phone };
+    $('#rmsg').textContent = 'Listo: todos pueden volver a girar. Las inscripciones se conservan.'; $('#rconfirm').checked = false; render(); updateDock();
+  } catch { $('#rmsg').textContent = 'No se pudo reiniciar.'; }
+};
+render(); updateDock();
+
+async function startFirebase() {
+  const V = 'https://www.gstatic.com/firebasejs/10.12.4/';
+  const [{ initializeApp }, A, F] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')]);
+  const app = initializeApp(FIREBASE), auth = A.getAuth(app), db2 = F.getFirestore(app);
+  const cred = await A.signInAnonymously(auth); // cada navegador = una persona
+  uid = cred.user.uid; shared = true;
+  fb = { db: db2, est: F.doc(db2, 'tombola', 'estado'), mine: F.doc(db2, 'users', uid), runTransaction: F.runTransaction };
+  try { const s = await F.getDoc(fb.mine); const d = s.exists() ? s.data() : null;
+    if (d && NAMES.includes(d.name) && typeof d.phone === 'string') me = { name: d.name, phone: d.phone.replace(/\D/g, ''), recibe: NAMES.includes(d.recibe) ? d.recibe : undefined };
+  } catch {}
+  let firstSnap = true;
+  F.onSnapshot(fb.est, snap => {
+    if (snap.metadata.hasPendingWrites) return;
+    apply(snap.exists() ? snap.data() : { round: 0 });
+    if (firstSnap) { firstSnap = false; updateDock(); if (!me && state.givers.length < NAMES.length) openJoin(); }
+  }, () => { $('#status').textContent = 'Se perdió la conexión con el sorteo. Recarga la página.'; });
+}
+
+(async () => {
+  const cl = window.claude;
+  const local = () => { $('#status').textContent = ''; apply({ round: 0 }); updateDock(); };
+  const timer = setTimeout(() => { if (seenRound === -1) local(); }, 10000);
+  if (!cl?.use) {
+    if (FIREBASE.apiKey) { clearTimeout(timer); return startFirebase().catch(() => { $('#status').textContent = 'No se pudo conectar con el sorteo. Recarga la página.'; }); }
+    clearTimeout(timer); return local();
+  }
+  db = await cl.use('db');
+  if (!db) { clearTimeout(timer); return local(); }
+  shared = true; ref = db.doc('tombola/estado');
+  const user = await cl.use('user');
+  try { uid = user ? await user.id() : null; } catch {}
+  try { isAdmin = user ? (await user.canEdit()) === true : false; } catch {}
+  if (uid) {
+    myRef = db.doc('data/users/' + uid + '/registro');
+    try { const s = await myRef.get(); const d = s.exists ? s.data() : null;
+      if (d && NAMES.includes(d.name) && typeof d.phone === 'string') me = { name: d.name, phone: d.phone.replace(/\D/g, ''), recibe: NAMES.includes(d.recibe) ? d.recibe : undefined };
+    } catch {}
+  }
+  ref.onSnapshot(snap => {
+    if (snap.metadata.fromCache) return;
+    clearTimeout(timer);
+    apply(snap.exists ? snap.data() : { round: 0 });
+    if (seenRound === 0 && !me && !snap.exists) updateDock();
+  }, () => { clearTimeout(timer); if (seenRound === -1) local(); });
+  room = await cl.use('room');
+  if (room) {
+    room.on('spin', d => { const data = d?.data ?? d; if (data && typeof data.sentAt === 'number' && typeof data.startAt === 'number') apply(data, -(data.startAt - data.sentAt) / 1000); });
+    room.presence({ here: 1 });
+    room.onPeers(p => { const n = Array.isArray(p) ? p.length : 0; $('#live').hidden = n < 1; $('#peers').textContent = n === 1 ? '1 persona viendo' : `${n} personas viendo`; });
+  }
+  if (!me && state.givers.length < NAMES.length) openJoin();
+})();
+</script>
+</body>
+</html>
