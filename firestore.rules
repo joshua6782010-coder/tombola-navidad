@@ -1,8 +1,9 @@
 rules_version = '2';
-// Reglas de la Tómbola Navideña.
-// - tombola/estado: todos lo leen (solo trae listas y conteos); las listas solo pueden crecer de uno en uno,
-//   así nadie puede borrar giros ni registros desde el navegador. Reiniciar = borrar el documento en la consola.
-// - users/{uid}: nombre, WhatsApp y resultado de cada persona; solo esa persona lo lee o escribe.
+// Reglas del Cáliz de Fuego (intercambio navideño).
+// - tombola/estado: todos lo leen (solo listas y conteos); las listas solo crecen de uno en uno.
+// - users/{uid}: nombre, WhatsApp, ideas y resultado de cada persona; solo esa persona lo lee o escribe,
+//   y una vez que el cáliz eligió, el resultado ya no se puede cambiar.
+// - deseos/{nombre}: ideas de regalo; solo las lee su dueño o quien le tiene que regalar.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /tombola/estado {
@@ -19,7 +20,18 @@ service cloud.firestore {
         && request.resource.data.taken.size() == request.resource.data.givers.size();
     }
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, create: if request.auth != null && request.auth.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && (!('recibe' in resource.data) || request.resource.data.recibe == resource.data.recibe);
+    }
+    match /deseos/{name} {
+      allow read: if request.auth != null && (
+        (resource != null && resource.data.uid == request.auth.uid)
+        || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('recibe', '') == name));
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid;
     }
   }
 }

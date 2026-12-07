@@ -3,195 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tómbola Navideña</title>
-<meta name="claude:search" content="Tómbola navideña en 3D para el intercambio de regalos: cada persona elige su nombre, deja su WhatsApp y gira su propia tómbola de latón para descubrir en secreto a quién le regala, sin repetir. Todos ven los giros en vivo, pero solo quien gira ve el nombre. Estilo amigo secreto o santa secreto, con esferas de adorno navideño en verde pino, latón y rojo.">
+<title>El Cáliz de Fuego · Intercambio navideño</title>
+<meta name="description" content="Intercambio navideño 2026: elige tu nombre, deja tus ideas de regalo y deja que el cáliz de fuego elija en secreto a quién le regalas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: fiesta de oficina, cálida, un poco de teatro de feria.
-   IDEA: la tómbola de latón de una kermés navideña, sobre terciopelo verde pino.
-   PICTURE: la jaula 3D girando a pantalla completa, esferas con nombres que caen y ruedan.
-   COLOUR and TYPE: pino profundo, latón, rojo laca; Fraunces para nombres, Outfit para la interfaz.
-   LAYOUT: escena completa; título arriba izq., participantes a la derecha, botón abajo al centro. */
-:root{color-scheme:dark;--pine:#0b2a20;--pine2:#123c2e;--brass:#e2b25c;--red:#c8202f;--ivory:#f4ead6;--mute:#a9c2b4}
+/* IDEA: un cáliz de madera tallada en un gran salón de noche, con fuego azul que se vuelve rojo
+   y escupe un pergamino con el nombre. Navidad: corona de acebo, velas flotantes, nieve.
+   TIPOGRAFÍA: Cinzel para títulos, IM Fell English para pergamino, Outfit para la interfaz. */
+:root{color-scheme:dark;--night:#050816;--ink:#0b1230;--gold:#e7c27d;--gold2:#b8862f;--flame:#8fd3ff;--red:#c42530;--holly:#2f7a52;--ivory:#f3ead8;--mute:#a3b1d1;--parch:#ead9b0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 90% at 50% 35%,#1a5440 0%,var(--pine2) 38%,var(--pine) 72%,#06170f 100%);color:var(--ivory);font:16px/1.5 Outfit,system-ui,sans-serif;overflow:hidden}
-#bokeh{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-#bokeh i{position:absolute;border-radius:50%;filter:blur(10px);opacity:.0;animation:tw 6s ease-in-out infinite}
-@keyframes tw{0%,100%{opacity:.08}50%{opacity:.4}}
+body{margin:0;background:var(--night);color:var(--ivory);font:16px/1.5 Outfit,system-ui,sans-serif;overflow:hidden}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
-header{position:fixed;top:clamp(16px,3vw,32px);left:clamp(16px,3vw,36px);z-index:5;max-width:min(420px,60vw)}
-header p{margin:0 0 4px;color:var(--brass);font-weight:500;font-size:15px}
-h1{margin:0;font:600 clamp(34px,5vw,52px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.01em}
-#live{margin-top:10px;font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
-#live b{width:8px;height:8px;border-radius:50%;background:#5fdc8f;box-shadow:0 0 10px #5fdc8f;animation:tw 2s infinite}
-aside{position:fixed;top:clamp(16px,3vw,32px);right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);width:250px;z-index:5;display:flex;flex-direction:column;background:rgba(6,24,17,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(226,178,92,.22);border-radius:18px;padding:16px 14px}
-aside h2{margin:0 4px 2px;font:600 20px/1.2 Fraunces,serif}
-.sub{margin:0 4px 8px;font-size:14px;color:var(--mute)}
-@keyframes pin{from{opacity:0;transform:translateX(14px)}}
-#list li.me{outline:1px solid rgba(226,178,92,.5)}
-#list li .n.ins{background:rgba(244,234,214,.14);color:var(--ivory)}
-.ghost{background:none;border:1px solid rgba(244,234,214,.25);color:var(--ivory);border-radius:30px;padding:9px 18px;font:500 14px Outfit;cursor:pointer;min-height:44px;margin-top:10px}
-.gold{appearance:none;border:0;cursor:pointer;font:600 17px Outfit;color:#2a1405;padding:13px 28px;min-height:48px;border-radius:30px;background:linear-gradient(180deg,#ffe3a1,#e2b25c 45%,#b9822d)}
-#mine{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 22px;border-radius:18px;background:rgba(6,24,17,.7);border:1px solid rgba(226,178,92,.45);backdrop-filter:blur(10px)}
-#mine[hidden]{display:none}
-#mine small{color:var(--brass);font-size:14px}#mine b{font:500 italic 30px/1.1 Fraunces,serif}
-#mine a,.wa{color:#8ff0b0;font-size:14px;font-weight:500}
-.wa.big{display:inline-block;margin:0 0 6px;padding:10px 20px;border-radius:30px;background:#1f8f4e;color:#fff;text-decoration:none;font-size:15px}
-.wa.big[hidden]{display:none}
-#note{margin:0 0 12px;color:var(--mute);font-size:15px}
-.modal{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:rgba(3,14,9,.55);opacity:0;pointer-events:none;transition:opacity .35s}
-.modal.on{opacity:1;pointer-events:auto}
-.modal .in{width:min(420px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;padding:26px 24px 18px;border-radius:24px;background:radial-gradient(120% 120% at 50% 0%,#1c523c,#06180f);border:1px solid rgba(226,178,92,.45);box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.modal .in.wide{width:min(720px,100%)}
-.modal h2{margin:0 0 6px;font:600 30px/1.1 Fraunces,serif}
-.modal label{font-size:14px;color:var(--mute);margin:10px 0 4px}
-.modal select,.modal input[type=tel]{font:16px Outfit;padding:12px 14px;border-radius:12px;border:1px solid rgba(244,234,214,.25);background:rgba(255,255,255,.06);color:var(--ivory);min-height:48px}
-.modal select option{color:#111}
-.modal .gold{margin-top:16px}
-.fine{font-size:13px;color:var(--mute);margin:6px 0 0}.err{min-height:20px;color:#ffb3a8;font-size:14px;margin:8px 0 0}
-.mut{color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid rgba(226,178,92,.15);white-space:nowrap}th{color:var(--brass);font-weight:500}
-.rz{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-size:14px}.rz .ghost{margin:0}
-aside h3{margin:0 4px 6px;font:500 14px Outfit;color:var(--mute)}
+header{position:fixed;top:clamp(16px,3vw,32px);left:clamp(16px,3vw,36px);z-index:5;max-width:min(440px,60vw);pointer-events:none}
+header p{margin:0 0 6px;color:var(--gold);font:500 13px Outfit;letter-spacing:.22em;text-transform:uppercase}
+h1{margin:0;font:700 clamp(30px,4.6vw,54px)/1.02 Cinzel,Georgia,serif;letter-spacing:.02em;background:linear-gradient(180deg,#fff3d2,#e7c27d 55%,#a9782a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(231,194,125,.18)}
+header .tag{margin-top:10px;font:italic 18px/1.3 "IM Fell English",serif;color:#cfd8f0;letter-spacing:0;text-transform:none}
+aside{position:fixed;top:clamp(16px,3vw,32px);right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);width:250px;z-index:5;display:flex;flex-direction:column;background:rgba(6,10,28,.58);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(231,194,125,.22);border-radius:18px;padding:16px 14px}
+aside h2{margin:0 4px 2px;font:700 17px/1.2 Cinzel,serif;letter-spacing:.06em;color:var(--gold)}
+.sub{margin:0 4px 10px;font-size:14px;color:var(--mute)}
 #list{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;scrollbar-width:thin}
-#list li{animation:pin .5s}
-#list li{display:flex;align-items:center;gap:10px;padding:4px 6px;border-radius:10px;font-size:14px;transition:background .4s,color .4s,opacity .4s}
-#list li .dot{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset -2px -3px 4px rgba(0,0,0,.35),inset 2px 2px 3px rgba(255,255,255,.35)}
-#list li .n{margin-left:auto;font:600 13px Outfit;color:var(--pine);background:var(--brass);border-radius:20px;padding:1px 8px;white-space:nowrap}
-#list li.out{color:var(--brass);background:rgba(226,178,92,.08)}
-#list li.out .dot{opacity:.35}
-#dock{position:fixed;left:50%;bottom:clamp(18px,4vh,40px);transform:translateX(calc(-50% - 125px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:92vw}
-#spin{appearance:none;border:0;cursor:pointer;font:600 19px Outfit;color:#2a1405;padding:16px 34px;min-height:56px;border-radius:40px;background:linear-gradient(180deg,#ffe3a1,#e2b25c 45%,#b9822d);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 #fff6d8,inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .15s ease,filter .2s}
-#spin:hover{filter:brightness(1.06)}#spin:active{transform:scale(.97)}
-#spin:disabled{filter:grayscale(.6) brightness(.7);cursor:default}
-#spin:focus-visible,#reset:focus-visible,.ghost:focus-visible,.gold:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
-#reset{background:none;border:0;color:var(--mute);font:500 14px Outfit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+#list li{display:flex;align-items:center;gap:10px;padding:4px 6px;border-radius:10px;font-size:14px}
+#list li::before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);background:var(--gold2);opacity:.7}
+#list li.me{outline:1px solid rgba(231,194,125,.5)}
+#list li .n{margin-left:auto;font:600 12px Outfit;color:var(--night);background:var(--gold);border-radius:20px;padding:1px 8px}
+body.cardon #dock{opacity:0;pointer-events:none}
+body.cardon header .tag{opacity:0}header .tag{transition:opacity .4s}
+#dock{transition:opacity .4s;position:fixed;left:50%;bottom:clamp(16px,4vh,40px);transform:translateX(calc(-50% - 125px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:92vw}
+.gold{appearance:none;border:0;cursor:pointer;font:600 17px Outfit;color:#2a1405;padding:13px 28px;min-height:48px;border-radius:30px;background:linear-gradient(180deg,#fff0c4,#e7c27d 45%,#b8862f);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 #fff6d8,inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .15s ease,filter .2s}
+.gold:hover{filter:brightness(1.07)}.gold:active{transform:scale(.97)}
+.gold:disabled{filter:grayscale(.6) brightness(.7);cursor:default}
+#spin{font-size:19px;padding:16px 34px;min-height:56px}
+.ghost{background:none;border:1px solid rgba(243,234,216,.25);color:var(--ivory);border-radius:30px;padding:9px 18px;font:500 14px Outfit;cursor:pointer;min-height:44px}
+.link{background:none;border:0;color:var(--mute);font:500 14px Outfit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
 #status{font-size:15px;color:var(--mute);text-align:center}
-#card{position:fixed;inset:0;z-index:7;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .5s}
-#card.on{opacity:1;pointer-events:auto}
-#card .in{text-align:center;padding:34px clamp(24px,5vw,60px) 28px;border-radius:26px;background:radial-gradient(120% 120% at 50% 0%,rgba(28,82,60,.92),rgba(6,24,17,.94));border:1px solid rgba(226,178,92,.5);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(16px) scale(.94);transition:transform .7s cubic-bezier(.2,1.4,.4,1);max-width:92vw}
-#card.on .in{transform:none}
-#card small{display:block;color:var(--brass);font-size:16px;font-weight:500}
-#card .who em{display:block;font:italic 500 .5em Fraunces,serif;-webkit-text-fill-color:var(--brass);margin:4px 0}
-#card .who span{display:block}
-#card .who{font:500 italic clamp(36px,7vw,72px)/1.05 Fraunces,serif;margin:8px 0 14px;text-wrap:balance;background:linear-gradient(180deg,#fff7df,#e9c27a);-webkit-background-clip:text;background-clip:text;color:transparent}
-#card button{margin-top:6px;background:rgba(255,255,255,.08);border:1px solid rgba(244,234,214,.25);color:var(--ivory);border-radius:30px;padding:10px 22px;font:500 15px Outfit;cursor:pointer;min-height:44px}
-#load{position:fixed;inset:0;display:grid;place-items:center;z-index:4;color:var(--mute);font-size:15px}
+#mine{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 22px;border-radius:18px;background:rgba(6,10,28,.75);border:1px solid rgba(231,194,125,.45);backdrop-filter:blur(10px);max-width:min(420px,92vw);text-align:center}
+#mine[hidden]{display:none}
+#mine small{color:var(--gold);font-size:14px}
+#mine b{font:italic 30px/1.1 "IM Fell English",serif}
+.ideas{margin:6px 0 4px;padding:0;list-style:none;font-size:14px;color:var(--ivory)}
+.ideas li::before{content:"✦ ";color:var(--gold)}
+.ideas.none{color:var(--mute);font-size:13px}
+.wa{display:inline-block;margin:6px 0 0;padding:10px 20px;border-radius:30px;background:#1f8f4e;color:#fff;text-decoration:none;font:500 15px Outfit}
+.wa[hidden]{display:none}
+#card{position:fixed;left:50%;bottom:clamp(12px,3vh,28px);z-index:7;width:min(500px,94vw);transform:translate(calc(-50% - 125px),30px);opacity:0;pointer-events:none;transition:opacity .5s,transform .7s cubic-bezier(.2,1.3,.4,1)}
+#card.on{opacity:1;pointer-events:auto;transform:translate(calc(-50% - 125px),0)}
+#card .in{text-align:center;padding:18px 22px 16px;border-radius:22px;background:rgba(6,10,28,.88);border:1px solid rgba(231,194,125,.5);box-shadow:0 30px 80px rgba(0,0,0,.6);backdrop-filter:blur(10px)}
+#card small{display:block;color:var(--gold);font:700 13px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase}
+#card .who{font:italic clamp(28px,5vw,42px)/1.1 "IM Fell English",serif;margin:4px 0 2px}
+#card p{margin:4px 0;color:var(--mute);font-size:14px}
+#card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;margin-top:6px}
+#card .row .wa{margin:0}
+.modal{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:16px;background:rgba(2,4,12,.6);opacity:0;pointer-events:none;transition:opacity .35s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal .in{width:min(440px,100%);max-height:94vh;overflow:auto;display:flex;flex-direction:column;padding:24px 24px 16px;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,#18224a,#070b1c);border:1px solid rgba(231,194,125,.45);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal h2{margin:0 0 6px;font:700 26px/1.1 Cinzel,serif;color:var(--gold)}
+.modal label{font-size:14px;color:var(--mute);margin:10px 0 4px}
+.modal select,.modal input{font:16px Outfit;padding:11px 14px;border-radius:12px;border:1px solid rgba(243,234,216,.25);background:rgba(255,255,255,.06);color:var(--ivory);min-height:46px;width:100%}
+.modal select option{color:#111}
+.modal input+input{margin-top:8px}
+.alert{margin:12px 0 2px;padding:10px 12px;border-radius:12px;background:rgba(196,37,48,.16);border:1px solid rgba(255,120,110,.55);font-size:14px;color:#ffe1dc;line-height:1.4}
+.alert b{color:#fff}
+.modal .gold{margin-top:16px}
+.fine{font-size:13px;color:var(--mute);margin:8px 0 0}
+.err{min-height:20px;color:#ffb3a8;font-size:14px;margin:8px 0 0}
+.modal .ghost{margin-top:8px}
+[data-edit] .reg{display:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:4;color:var(--mute);font-size:15px;pointer-events:none}
 @media(max-width:760px){
- aside{top:auto;left:auto;right:12px;bottom:auto;top:clamp(16px,3vw,32px);width:auto;height:auto;padding:8px 12px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 10px;max-width:46vw}
- aside h2{font-size:15px;margin:0}aside .sub{margin:0;font-size:13px}#list{display:none}#adminBtn{margin:4px 0 0;min-height:36px;padding:6px 12px;font-size:13px}
- header{max-width:50vw}h1{font-size:30px}
- #dock{transform:translateX(-50%);bottom:16px}
-
+ aside{right:12px;bottom:auto;width:auto;height:auto;padding:8px 12px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 10px;max-width:44vw}
+ aside h2{font-size:13px;margin:0}aside .sub{margin:0;font-size:12px}#list{display:none}
+ header{max-width:52vw}h1{font-size:26px}header .tag{display:none}header p{font-size:11px}
+ #dock{transform:translateX(-50%);bottom:14px}
+ #card,#card.on{transform:translate(-50%,0)}#card:not(.on){transform:translate(-50%,30px)}
+ #mine b{font-size:24px}
 }
-@media(prefers-reduced-motion:reduce){#bokeh i,#live b{animation:none}}
 </style>
 </head>
 <body>
-<div id="bokeh"></div>
 <canvas id="gl"></canvas>
-<div id="load">Armando la tómbola…</div>
+<div id="load">Encendiendo el cáliz…</div>
 <header>
-  <p>Sorteo navideño 2026</p>
-  <h1>La Tómbola</h1>
-  <div id="live" hidden><b></b><span id="peers"></span></div>
+  <p>Intercambio navideño 2026</p>
+  <h1>El Cáliz de Fuego</h1>
+  <p class="tag">Deja tu nombre y el cáliz elegirá, en secreto, a quién le regalas.</p>
 </header>
 <aside>
-  <h2>Intercambio</h2>
+  <h2>Participantes</h2>
   <p id="pcount" class="sub"></p>
   <ul id="list"></ul>
-  <button id="adminBtn" class="ghost" hidden>Panel de quien organiza</button>
 </aside>
 <div id="dock">
-  <div id="mine" hidden><small>Le regalas a</small><b id="mineName"></b><a id="mineWa" target="_blank" rel="noopener">Enviarlo a mi WhatsApp</a></div>
-  <button id="spin" hidden>Girar la tómbola</button>
-  <div id="status">Conectando con el sorteo…</div>
+  <div id="mine" hidden>
+    <small>Le regalas a</small><b id="mineName"></b>
+    <ul id="mineIdeas" class="ideas"></ul>
+    <a id="mineWa" class="wa" target="_blank" rel="noopener">Enviarlo a mi WhatsApp</a>
+  </div>
+  <button id="spin" class="gold" hidden>Entrar al intercambio</button>
+  <div id="status">Conectando con el cáliz…</div>
+  <button id="editBtn" class="link" hidden>Editar mis ideas de regalo</button>
 </div>
 <div id="card" role="dialog" aria-live="polite"><div class="in">
   <small id="ord"></small>
   <div class="who" id="who"></div>
+  <ul id="cardIdeas" class="ideas"></ul>
   <p id="note"></p>
-  <a id="cardWa" class="wa big" target="_blank" rel="noopener" hidden>Enviarlo a mi WhatsApp</a>
-  <button id="close">Seguir viendo la tómbola</button>
+  <div class="row"><a id="cardWa" class="wa" target="_blank" rel="noopener" hidden>Enviarlo a mi WhatsApp</a><button id="close" class="ghost">Cerrar</button></div>
 </div></div>
-<div id="join" class="modal" role="dialog" aria-labelledby="jt"><form id="jform" class="in">
+<div id="join" class="modal" role="dialog" aria-labelledby="jt"><form id="jform" class="in" novalidate>
   <h2 id="jt">¿Quién eres?</h2>
-  <p class="sub">Elige tu nombre y deja tu WhatsApp. Después gira tu tómbola: solo tú verás a quién le regalas.</p>
-  <label for="jname">Tu nombre</label>
-  <select id="jname" required></select>
-  <label for="jphone">Tu WhatsApp</label>
-  <input id="jphone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="55 1234 5678" required>
-  <p class="fine">Tu número y tu resultado no se le muestran a nadie más en la página. Solo puedes girar una vez.</p>
+  <p class="sub reg">Elige tu nombre, deja tu WhatsApp y tus ideas de regalo. Después el cáliz elegirá a quién le regalas: solo tú lo verás.</p>
+  <label for="jname" class="reg">Tu nombre</label>
+  <select id="jname" class="reg"></select>
+  <label for="jphone" class="reg">Tu WhatsApp</label>
+  <input id="jphone" class="reg" type="tel" inputmode="numeric" autocomplete="tel" placeholder="55 1234 5678">
+  <label for="g1">¿Qué te gustaría recibir? (hasta 3 ideas)</label>
+  <input id="g1" maxlength="80" placeholder="Idea 1 (obligatoria)">
+  <input id="g2" maxlength="80" placeholder="Idea 2 (opcional)">
+  <input id="g3" maxlength="80" placeholder="Idea 3 (opcional)">
+  <div class="alert" role="note">⚠️ <b>Importante:</b> el regalo es de <b>mínimo $300 pesos</b>. Escribe ideas de ese monto o más. Tus ideas le aparecerán a la persona que te toque.</div>
+  <p class="fine reg">Tu número y tu resultado no se le muestran a nadie más. Solo puedes consultar al cáliz una vez.</p>
   <button id="jgo" class="gold" type="submit">Entrar</button>
   <p id="jerr" class="err" aria-live="polite"></p>
   <button id="jskip" type="button" class="ghost">Solo quiero mirar</button>
 </form></div>
-<div id="admin" class="modal" role="dialog" aria-labelledby="at"><div class="in wide">
-  <h2 id="at">Panel de quien organiza</h2>
-  <p class="sub">Solo ves cuántos van. Nadie, ni siquiera tú, ve quién se registró ni a quién le tocó a quién: cada persona solo ve su propio nombre y su resultado.</p>
-  <div class="scroll"><table><thead><tr><th>Avance</th><th></th></tr></thead><tbody id="atable"></tbody></table></div>
-  <div class="rz"><label><input type="checkbox" id="rconfirm"> Borrar todos los giros (las inscripciones se quedan)</label><button id="reset" type="button" class="ghost">Reiniciar giros</button></div>
-  <p id="rmsg" class="fine" aria-live="polite"></p>
-  <button id="aclose" type="button" class="gold">Cerrar</button>
-</div></div>
-<canvas id="fx"></canvas>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-const NAMES = ["Eduardo","Bárbara Villafán","Jorge Martínez","Ricardo Cole","Raymundo García","Jared","Paola Santana","Georgina Peralta","Natalia Piña","Jessica Aguilar","Esmeralda Casasola","Diana Rivera","Alejandro","Dulce Casas","Julián","Michelle","Ditter","Norma Chávez","Josué","Valeria","Celia","Laura","Uriel Arévalo","Miguel Taboada","Giselle Rueda"];
+const NAMES = ["Eduardo","Bárbara Villafán","Jorge Martínez","Ricardo Cole","Raymundo García","Jared","Paola Santana","Georgina Peralta","Natalia Piña","Jessica Aguilar","Esmeralda Casasola","Diana Rivera","Alejandro","Dulce Casas","Ana Lobato","Michelle","Ditter","Norma Chávez","Josué","Valeria","Celia","Laura","Uriel Arévalo","Miguel Taboada","Giselle Rueda"];
+// asignación fija pedida por quien organiza
+const FIX = { "Josué": "Natalia Piña" };
 // Configuración web de Firebase (no es secreta: la protección está en firestore.rules)
 const FIREBASE = { apiKey: "AIzaSyAGQQxSHhoiSHQ2TvNrjsio98eEgPGMKqA", authDomain: "tombola-navidad.firebaseapp.com", projectId: "tombola-navidad", storageBucket: "tombola-navidad.firebasestorage.app", messagingSenderId: "516754937934", appId: "1:516754937934:web:9e52335370930fe4604b1f" };
-const COLORS = ["#a8101c","#d4a043","#11553a","#ece6da"];
+const LOCAL = new URLSearchParams(location.search).has('local'); // ?local = pruebas sin tocar la base real
+const MIN = '$300';
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// ---------- bokeh de luces navideñas ----------
-{ let h = ''; for (let i = 0; i < 26; i++) { const s = 20 + Math.random() * 70, c = ['#ffd27a', '#ff5a5a', '#fff2d0', '#9fe3b5'][i % 4];
-  h += `<i style="left:${Math.random()*100}%;top:${Math.random()*70}%;width:${s}px;height:${s}px;background:${c};animation-delay:${-Math.random()*6}s"></i>`; }
-  $('#bokeh').innerHTML = h; }
+const RIM_Y = 2.743, RIM_R = 0.6;
 
 // ---------- estado compartido ----------
 let state = { round: 0, startAt: 0, giver: null, inscritos: [], givers: [], taken: [] };
-let seenRound = -1, canSpin = false, shared = false, busy = false;
+let seenRound = -1, shared = false, busy = false;
 
 // ---------- three ----------
 const canvas = $('#gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const PR = Math.min(devicePixelRatio, innerWidth < 760 ? 1.5 : 2);
+renderer.setPixelRatio(PR);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
+{ // cielo de salón nocturno
+  const c = document.createElement('canvas'); c.width = 4; c.height = 512; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0, '#02040c'); g.addColorStop(.45, '#0a1233'); g.addColorStop(.78, '#141238'); g.addColorStop(1, '#1d0e18');
+  x.fillStyle = g; x.fillRect(0, 0, 4, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t;
+}
+scene.fog = new THREE.Fog(0x0a0f2a, 9, 22);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.9;
-const cam = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-const TARGET = new THREE.Vector3(0, 1.2, 0);
-scene.add(new THREE.HemisphereLight(0xfff1d6, 0x0b2a20, 0.6));
-const key = new THREE.DirectionalLight(0xffe2b0, 2.4); key.position.set(3, 6, 4); key.castShadow = true;
-key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); key.shadow.bias = -0.0004;
-scene.add(key);
-const rim = new THREE.PointLight(0xff6a4a, 6, 10); rim.position.set(-3, 2.5, -2.5); scene.add(rim);
-const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.ShadowMaterial({ opacity: 0.45 }));
+scene.environmentIntensity = 0.35;
+const cam = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
+const TARGET = new THREE.Vector3(0, 2.15, 0);
+scene.add(new THREE.HemisphereLight(0x9fb4ff, 0x1a0c10, 0.35));
+const moon = new THREE.DirectionalLight(0xbfd0ff, 0.9); moon.position.set(-4, 7, 3); moon.castShadow = true;
+moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -3, right: 3, top: 4, bottom: -1 }); moon.shadow.bias = -0.0005;
+scene.add(moon);
+const warm = new THREE.PointLight(0xffb070, 4, 9, 1.6); warm.position.set(3, 2.4, 3); scene.add(warm);
+const fireLight = new THREE.PointLight(0x5ab4ff, 14, 7, 1.5); fireLight.position.set(0, RIM_Y + 0.5, 0); fireLight.castShadow = false; scene.add(fireLight);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ color: 0x0d1024, roughness: 0.55, metalness: 0.2 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
-const drum = new THREE.Group(); drum.position.set(0, 1.6, 0); scene.add(drum);
-const C = drum.position;
-
-// el modelo viaja como JSON con el binario en base64; se arma un GLB en memoria (sin fetch a data:)
-async function loadModel() {
-  const j = await (await fetch('tombola.json')).json();
+async function loadModel() { // glTF en JSON con el binario en base64 → GLB en memoria
+  const j = await (await fetch('caliz.json')).json();
   const bin = Uint8Array.from(atob(j.buffers[0].uri.split(',')[1]), c => c.charCodeAt(0));
   delete j.buffers[0].uri;
-  let js = new TextEncoder().encode(JSON.stringify(j));
+  const js = new TextEncoder().encode(JSON.stringify(j));
   const jl = Math.ceil(js.length / 4) * 4, bl = Math.ceil(bin.length / 4) * 4;
-  const out = new Uint8Array(12 + 8 + jl + 8 + bl), dv = new DataView(out.buffer);
+  const out = new Uint8Array(28 + jl + bl), dv = new DataView(out.buffer);
   dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, out.length, true);
   dv.setUint32(12, jl, true); dv.setUint32(16, 0x4E4F534A, true); out.fill(0x20, 20, 20 + jl); out.set(js, 20);
   dv.setUint32(20 + jl, bl, true); dv.setUint32(24 + jl, 0x004E4942, true); out.set(bin, 28 + jl);
@@ -199,268 +199,339 @@ async function loadModel() {
 }
 loadModel().then(g => {
   g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  const d = g.scene.getObjectByName('Drum'), k = g.scene.getObjectByName('Crank'), s = g.scene.getObjectByName('Stand');
-  for (const o of [d, k]) { o.position.set(0, 0, 0); drum.add(o); }
-  scene.add(s);
-  $('#load').remove();
-}).catch(() => { $('#load').textContent = 'No se pudo cargar el modelo 3D'; });
+  scene.add(g.scene); $('#load').remove();
+}).catch(() => { $('#load').textContent = 'No se pudo cargar el cáliz 3D'; });
 
-// esferas
-// cada esfera es un adorno navideño: fondo laqueado, motivo (copos, zigzag o rayas), filetes dorados y banda con el nombre
-const ORN = [ // base, motivo, banda, texto
-  ['#a8101c', '#f2c86c', '#fbf3e2', '#8e0d18'],
-  ['#d4a043', '#a8101c', '#123f2c', '#fbf3e2'],
-  ['#11553a', '#f2c86c', '#fbf3e2', '#11553a'],
-  ['#ece6da', '#b3121f', '#a8101c', '#fbf3e2'],
-];
-function flake(x, cx, cy, r) {
-  x.save(); x.translate(cx, cy); x.lineCap = 'round';
-  for (let k = 0; k < 6; k++) {
-    x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -r);
-    x.moveTo(0, -r * .55); x.lineTo(-r * .28, -r * .8); x.moveTo(0, -r * .55); x.lineTo(r * .28, -r * .8); x.stroke();
-  }
-  x.restore();
-}
-function ballTex(name, i) {
-  const [base, deco, band, ink] = ORN[i % 4], kind = Math.floor(i / 4) % 3;
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
-  const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, base); g.addColorStop(.5, base); g.addColorStop(1, '#00000055');
-  x.fillStyle = base; x.fillRect(0, 0, 1024, 512); x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
-  x.strokeStyle = deco; x.fillStyle = deco;
-  if (kind === 0) { // copos de nieve
-    x.lineWidth = 5;
-    for (let row = 0; row < 2; row++) for (let k = 0; k < 8; k++) {
-      const cy = row ? 420 : 92, cx = k * 128 + (row ? 64 : 0) + 32;
-      flake(x, cx, cy, 34); flake(x, cx + 64, cy + (row ? -36 : 36), 14);
-    }
-  } else if (kind === 1) { // zigzag y puntos
-    x.lineWidth = 9; x.lineJoin = 'round';
-    for (const y0 of [118, 394]) { x.beginPath(); for (let k = 0; k <= 32; k++) x.lineTo(k * 32, y0 + (k % 2 ? -22 : 22)); x.stroke(); }
-    for (let k = 0; k < 16; k++) for (const y0 of [52, 460]) { x.beginPath(); x.arc(k * 64 + 32, y0, 9, 0, 7); x.fill(); }
-  } else { // rayas de bastón
-    x.lineWidth = 16;
-    for (let k = -8; k < 40; k++) { x.beginPath(); x.moveTo(k * 40, 150); x.lineTo(k * 40 + 70, 0); x.stroke(); x.beginPath(); x.moveTo(k * 40, 512); x.lineTo(k * 40 + 70, 362); x.stroke(); }
-  }
-  for (let k = 0; k < 900; k++) { x.fillStyle = `rgba(255,240,200,${Math.random() * .35})`; x.fillRect(Math.random() * 1024, Math.random() * 512, 2, 2); } // brillo
-  x.fillStyle = band; x.fillRect(0, 186, 1024, 140);
-  x.fillStyle = '#e9bd62'; for (const y of [172, 182, 326, 336]) x.fillRect(0, y, 1024, y % 10 ? 4 : 7); // filetes dorados
-  const first = name.split(' ')[0].toUpperCase();
-  x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
-  let f = 104; do { x.font = `600 ${f}px Outfit, sans-serif`; f -= 4; } while (x.measureText(first).width > 340);
-  for (const cx of [256, 768]) { x.fillText(first, cx, 260); x.fillText('✦', cx - 230, 258); }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
-}
-// tapa y argolla de latón de cada adorno
-const capGeo = new THREE.CylinderGeometry(0.04, 0.046, 0.05, 20), ringGeo = new THREE.TorusGeometry(0.02, 0.006, 8, 20);
-const capMat = new THREE.MeshStandardMaterial({ color: 0xe2b25c, metalness: 1, roughness: 0.25 });
-const BR = 0.15, RIN = 0.94, HALF = 0.62;
-const geo = new THREE.SphereGeometry(BR, 40, 24);
-const balls = [...NAMES, '?'].map((n, i) => {
-  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map: ballTex(n, i), metalness: 0.3, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 }));
-  const cap = new THREE.Mesh(capGeo, capMat); cap.position.y = BR - 0.005; m.add(cap);
-  const ring = new THREE.Mesh(ringGeo, capMat); ring.position.y = BR + 0.04; m.add(ring);
-  m.castShadow = true; scene.add(m);
-  return { name: n, mystery: n === '?', mesh: m, p: new THREE.Vector3(), v: new THREE.Vector3(), q: m.quaternion, active: true, kin: false };
-});
-function placeBalls() {
-  balls.forEach((b, i) => {
-    b.active = !b.mystery; b.kin = false; b.mesh.visible = b.active; b.mesh.scale.setScalar(1);
-    const a = i * 2.4, r = 0.25 + (i % 4) * 0.15;
-    b.p.set(-0.45 + (i % 5) * 0.22, -0.2 + Math.sin(a) * r * 0.6, Math.cos(a) * r).add(C); b.v.set(0, 0, 0);
+// ---------- fuego (partículas en shader) ----------
+const fireU = { uTime: { value: 0 }, uPower: { value: 1 }, uHeat: { value: 0 }, uProj: { value: 600 } };
+function makeFire(n, spark) {
+  const g = new THREE.BufferGeometry(), r = new Float32Array(n * 4);
+  for (let i = 0; i < n * 4; i++) r[i] = Math.random();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  g.setAttribute('rnd', new THREE.BufferAttribute(r, 4));
+  const m = new THREE.ShaderMaterial({
+    uniforms: fireU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    defines: spark ? { SPARK: 1 } : {},
+    vertexShader: `
+      attribute vec4 rnd; uniform float uTime, uPower, uProj; varying float vLife; varying float vR;
+      void main(){
+        #ifdef SPARK
+          float life = fract(uTime*(0.35+rnd.x*0.3) + rnd.w);
+          float ang = rnd.y*6.2832 + life*3.0;
+          float rr = sqrt(rnd.z)*${RIM_R.toFixed(2)}*0.7 + life*0.35*rnd.x;
+          float h = life*(1.4+rnd.x*1.6)*uPower;
+          float s = 0.028*(1.0-life*0.6);
+        #else
+          float life = fract(uTime*(0.55+rnd.x*0.45) + rnd.w);
+          float ang = rnd.y*6.2832 + uTime*0.7;
+          float rr = sqrt(rnd.z)*${RIM_R.toFixed(2)}*0.9*(1.0-life*0.8);
+          float h = (life*0.25 + life*(0.75+rnd.x*0.8))*uPower;
+          float s = (0.22*(1.0-life)+0.04)*(0.6+rnd.x*0.6)*(0.7+0.3*uPower);
+        #endif
+        vec3 p = vec3(cos(ang)*rr, ${RIM_Y.toFixed(3)} - 0.06 + h, sin(ang)*rr);
+        p.x += sin(uTime*3.1 + rnd.w*40.0 + h*4.0)*0.07*life;
+        p.z += cos(uTime*2.7 + rnd.w*23.0 + h*3.0)*0.07*life;
+        vec4 mv = modelViewMatrix*vec4(p,1.0);
+        gl_PointSize = s*uProj/(-mv.z);
+        gl_Position = projectionMatrix*mv; vLife = life; vR = rnd.x;
+      }`,
+    fragmentShader: `
+      uniform float uHeat; varying float vLife; varying float vR;
+      void main(){
+        float d = length(gl_PointCoord-0.5); if(d>0.5) discard;
+        float a = smoothstep(0.5,0.0,d); a*=a;
+        vec3 cold = mix(vec3(0.55,0.85,1.0), mix(vec3(0.12,0.42,1.0), vec3(0.05,0.15,0.8), vR), smoothstep(0.0,0.35,vLife));
+        vec3 hot  = mix(vec3(1.0,0.75,0.35), mix(vec3(1.0,0.28,0.04), vec3(0.8,0.05,0.04), vR), smoothstep(0.0,0.35,vLife));
+        vec3 col = mix(cold, hot, uHeat);
+        float fade = smoothstep(0.0,0.07,vLife)*(1.0-smoothstep(0.5,1.0,vLife));
+        #ifdef SPARK
+          gl_FragColor = vec4(col*2.2, a*(1.0-vLife));
+        #else
+          gl_FragColor = vec4(col*1.15, a*fade*0.2);
+        #endif
+      }`
   });
+  const p = new THREE.Points(g, m); p.frustumCulled = false; scene.add(p); return p;
 }
-placeBalls();
+makeFire(reduce ? 260 : 620, false); makeFire(reduce ? 40 : 110, true);
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x4aa8ff, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false }));
+halo.position.set(0, RIM_Y + 0.3, 0); halo.scale.set(1.8, 1.8, 1); scene.add(halo);
 
-// física en el marco del mundo; la jaula es un cilindro que arrastra a las esferas por fricción
-const tmp = new THREE.Vector3(), ax = new THREE.Vector3(), dq = new THREE.Quaternion();
-function physics(dt, w) {
-  const act = balls.filter(b => b.active && !b.kin);
-  for (const b of act) {
-    b.v.y -= 9.8 * dt; b.v.multiplyScalar(1 - 0.15 * dt);
-    b.p.addScaledVector(b.v, dt);
-    const ry = b.p.y - C.y, rz = b.p.z - C.z, r = Math.hypot(ry, rz), lim = RIN - BR;
-    if (r > lim) {
-      const ny = ry / r, nz = rz / r; b.p.y = C.y + ny * lim; b.p.z = C.z + nz * lim;
-      const vn = b.v.y * ny + b.v.z * nz;
-      if (vn > 0) { b.v.y -= 1.4 * vn * ny; b.v.z -= 1.4 * vn * nz; }
-      const wt = w * lim, ty = -nz, tz = ny; // velocidad de la pared (sentido de giro)
-      const vt = b.v.y * ty + b.v.z * tz, d = (wt - vt) * Math.min(1, 9 * dt);
-      b.v.y += d * ty; b.v.z += d * tz;
-      if (Math.abs(w) > 2 && Math.random() < 6 * dt) { b.v.x += (Math.random() - .5) * 2.5; b.v.y -= ny * Math.random() * 1.5; b.v.z -= nz * Math.random() * 1.5; } // golpe de varilla
-    }
-    const hx = HALF - BR; if (Math.abs(b.p.x) > hx) { b.p.x = Math.sign(b.p.x) * hx; b.v.x *= -0.5; }
-  }
-  for (let i = 0; i < act.length; i++) for (let j = i + 1; j < act.length; j++) {
-    const A = act[i], B = act[j]; tmp.subVectors(B.p, A.p); const d = tmp.length();
-    if (d < 2 * BR && d > 1e-5) {
-      tmp.divideScalar(d); const o = (2 * BR - d) / 2; A.p.addScaledVector(tmp, -o); B.p.addScaledVector(tmp, o);
-      const rv = (B.v.x - A.v.x) * tmp.x + (B.v.y - A.v.y) * tmp.y + (B.v.z - A.v.z) * tmp.z;
-      if (rv < 0) { const k = -0.75 * rv; A.v.addScaledVector(tmp, -k); B.v.addScaledVector(tmp, k); }
-    }
-  }
-  for (const b of act) { // rodar
-    ax.set(0, b.p.y - C.y, b.p.z - C.z).normalize().cross(b.v); const s = ax.length();
-    if (s > 1e-4) { dq.setFromAxisAngle(ax.divideScalar(s), -s * dt / BR); b.q.premultiply(dq); }
-    b.mesh.position.copy(b.p);
-  }
+// ---------- velas flotantes ----------
+const CANDLES = 16, candles = [];
+const cBody = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.055, 0.42, 12), new THREE.MeshStandardMaterial({ color: 0xf2e6cc, roughness: 0.6, emissive: 0x3a2a10, emissiveIntensity: 0.6 }), CANDLES);
+scene.add(cBody);
+const cfPos = new Float32Array(CANDLES * 3), cfGeo = new THREE.BufferGeometry(); cfGeo.setAttribute('position', new THREE.BufferAttribute(cfPos, 3));
+const cFlames = new THREE.Points(cfGeo, new THREE.PointsMaterial({ map: glowTex, color: 0xffc070, size: 0.32, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+scene.add(cFlames);
+for (let i = 0; i < CANDLES; i++) {
+  const a = -Math.PI * 0.95 + (i / (CANDLES - 1)) * Math.PI * 1.9 + Math.PI, r = 3.2 + (i % 3) * 1.3;
+  candles.push({ x: Math.sin(a) * r, z: Math.cos(a) * r - 1.2, y: 3.3 + ((i * 7) % 5) * 0.45, ph: i * 1.7 });
 }
-
-// ---------- animación del sorteo ----------
-let anim = null, angle = 0, idleW = 0.35;
-const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-function omegaAt(t) { // rad/s
-  if (t < 1.2) return idleW + (6.2 - idleW) * ease(t / 1.2);
-  if (t < 4.2) return 6.2;
-  if (t < 5.8) return 6.2 * (1 - ease((t - 4.2) / 1.6));
-  return 0;
-}
-const bez = (a, b, c, t) => new THREE.Vector3().copy(a).multiplyScalar((1 - t) ** 2).addScaledVector(b, 2 * (1 - t) * t).addScaledVector(c, t * t);
-// tiempos: cada esfera sale 1 s después de la anterior; luego todas suben juntas a cámara
-const tOut = k => 5.4 + k * 1.0, tUp = n => tOut(n - 1) + 1.8, DUR = n => tUp(n) + 1.7;
-function startAnim(s, elapsed) {
-  placeBalls();
-  const bs = [balls.find(x => x.name === s.show) || balls.find(x => x.mystery)];
-  for (const b of bs) { b.active = true; b.mesh.visible = true; }
-  anim = { s, t0: performance.now() / 1000 - elapsed, balls: bs, from: [], up: [], revealed: false, dur: DUR(bs.length) };
-  hideCard(); render(); busy = true; updateDock();
-}
-const P_IN = new THREE.Vector3(0, 1.0, 0.45), P_OUT = new THREE.Vector3(0, 0.82, 0.78), P_TRAY = new THREE.Vector3(0, 0.44, 1.38);
-function runAnim(t) {
-  const n = anim.balls.length, T = tUp(n);
-  const camQ = new THREE.Quaternion().setFromRotationMatrix(cam.matrixWorld);
-  const fwd = new THREE.Vector3().copy(TARGET).sub(cam.position).normalize(), right = new THREE.Vector3(1, 0, 0).applyQuaternion(camQ);
-  anim.balls.forEach((b, k) => {
-    const t0 = tOut(k), off = (k - (n - 1) / 2);
-    if (t < t0) return;
-    if (!b.kin) { b.kin = true; anim.from[k] = b.p.clone(); }
-    const from = anim.from[k], tray = P_TRAY.clone().add(new THREE.Vector3(off * 0.3, 0, 0));
-    let p;
-    if (t < t0 + 0.8) p = bez(from, new THREE.Vector3(0, from.y - 0.2, 0.1), P_IN, ease((t - t0) / 0.8));
-    else if (t < t0 + 1.7) { const u = (t - t0 - 0.8) / 0.9; p = bez(P_IN, P_OUT, tray, u * u); b.q.premultiply(dq.setFromAxisAngle(ax.set(1, 0, 0), 0.25)); }
-    else if (t < T) { p = tray; }
-    else {
-      const u = ease(Math.min(1, (t - T) / 1.3));
-      const close = cam.position.clone().addScaledVector(fwd, 2.4).addScaledVector(right, off * 0.42).add(new THREE.Vector3(0, 0.08, 0));
-      p = new THREE.Vector3().lerpVectors(tray, close, u); p.y += Math.sin(u * Math.PI) * (0.5 + k * 0.12);
-      b.q.slerp(camQ, Math.min(1, u * 1.4) * 0.25);
-      b.mesh.scale.setScalar(1 + u * 0.55);
-    }
-    b.p.copy(p); b.mesh.position.copy(p);
-  });
-  if (t >= anim.dur - 0.6 && !anim.revealed) { anim.revealed = true; reveal(anim.s, true); }
-  if (t >= anim.dur) { for (const b of anim.balls) { b.active = false; b.mesh.visible = false; } anim = null; busy = false; updateDock(); }
-}
-
-// ---------- confeti ----------
-const fx = $('#fx'), fc = fx.getContext('2d'); let bits = [];
-function confetti() {
-  if (reduce) return;
-  const W = innerWidth, H = innerHeight;
-  for (let i = 0; i < 180; i++) bits.push({ x: W / 2, y: H * 0.45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 15 - 4, r: Math.random() * 6, vr: (Math.random() - .5) * .3, w: 6 + Math.random() * 8, h: 4 + Math.random() * 5, c: ['#e2b25c', '#c8202f', '#f4ead6', '#3fae74', '#ffd98a'][i % 5], life: 1 });
-}
-function drawFx() {
-  fx.width !== innerWidth * devicePixelRatio && (fx.width = innerWidth * devicePixelRatio, fx.height = innerHeight * devicePixelRatio);
-  fc.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); fc.clearRect(0, 0, innerWidth, innerHeight);
-  bits = bits.filter(p => p.y < innerHeight + 40);
-  for (const p of bits) { p.vy += 0.32; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-    fc.save(); fc.translate(p.x, p.y); fc.rotate(p.r); fc.scale(1, Math.cos(p.r * 3)); fc.fillStyle = p.c; fc.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); fc.restore(); }
-}
+const dm = new THREE.Matrix4();
 
 // ---------- nieve ----------
-const snowN = 380, sg = new THREE.BufferGeometry(), sp = new Float32Array(snowN * 3);
-for (let i = 0; i < snowN; i++) { sp[i * 3] = (Math.random() - .5) * 14; sp[i * 3 + 1] = Math.random() * 7; sp[i * 3 + 2] = (Math.random() - .5) * 10 - 1; }
+const snowN = reduce ? 120 : 420, sg = new THREE.BufferGeometry(), sp = new Float32Array(snowN * 3);
+for (let i = 0; i < snowN; i++) { sp[i * 3] = (Math.random() - .5) * 16; sp[i * 3 + 1] = Math.random() * 8; sp[i * 3 + 2] = (Math.random() - .5) * 12 - 1; }
 sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-const sc = document.createElement('canvas'); sc.width = sc.height = 64; { const x = sc.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }
-const snow = new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.06, map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, opacity: 0.8 }));
-scene.add(snow);
+scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.05, map: glowTex, transparent: true, depthWrite: false, opacity: 0.75, color: 0xdfe8ff })));
+
+// ---------- pergamino ----------
+// la tinta del pergamino necesita las fuentes ya cargadas
+for (const f of ['40px "IM Fell English"', 'italic 40px "IM Fell English"', '22px Cinzel']) document.fonts.load(f).catch(() => {});
+const PW = 0.95, PH = 1.2;
+const pGeo = new THREE.PlaneGeometry(PW, PH, 14, 18), pBase = pGeo.attributes.position.array.slice();
+const pCan = document.createElement('canvas'); pCan.width = 760; pCan.height = 960;
+const bCan = document.createElement('canvas'); bCan.width = 380; bCan.height = 480;
+const pTex = new THREE.CanvasTexture(pCan); pTex.colorSpace = THREE.SRGBColorSpace; pTex.anisotropy = 8;
+const bTex = new THREE.CanvasTexture(bCan);
+const pMat = new THREE.MeshStandardMaterial({ map: pTex, emissiveMap: bTex, emissive: 0xff6a20, emissiveIntensity: 0, side: THREE.DoubleSide, roughness: 0.9, transparent: true, alphaTest: 0.05 });
+const parch = new THREE.Mesh(pGeo, pMat); parch.visible = false; parch.castShadow = true; scene.add(parch);
+function rngFrom(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function drawParchment(name) {
+  const W = pCan.width, H = pCan.height, x = pCan.getContext('2d'), rnd = rngFrom(name.length * 97 + 13);
+  x.clearRect(0, 0, W, H);
+  // borde quemado irregular
+  const path = new Path2D(), m = 26, pts = [];
+  const edge = (x0, y0, x1, y1, n) => { for (let i = 0; i < n; i++) { const t = i / n; pts.push([x0 + (x1 - x0) * t + (rnd() - .5) * 18, y0 + (y1 - y0) * t + (rnd() - .5) * 18]); } };
+  edge(m, m, W - m, m, 22); edge(W - m, m, W - m, H - m, 26); edge(W - m, H - m, m, H - m, 22); edge(m, H - m, m, m, 26);
+  pts.forEach(([a, b], i) => i ? path.lineTo(a, b) : path.moveTo(a, b)); path.closePath();
+  x.save(); x.clip(path);
+  const g = x.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, W * .8);
+  g.addColorStop(0, '#f1e2bb'); g.addColorStop(.6, '#e2c98f'); g.addColorStop(1, '#9c6f34');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${90 + rnd() * 60},${60 + rnd() * 30},20,${rnd() * .08})`; x.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 3, 1 + rnd() * 3); }
+  for (let i = 0; i < 7; i++) { x.fillStyle = `rgba(120,80,30,${.05 + rnd() * .06})`; x.beginPath(); x.ellipse(rnd() * W, rnd() * H, 30 + rnd() * 80, 20 + rnd() * 50, rnd() * 3, 0, 7); x.fill(); }
+  x.lineWidth = 34; x.strokeStyle = 'rgba(60,25,5,.55)'; x.stroke(path); x.lineWidth = 14; x.strokeStyle = 'rgba(25,8,0,.8)'; x.stroke(path);
+  x.restore();
+  // tinta
+  const ink = '#3b220c'; x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = 'italic 34px "IM Fell English", serif'; x.fillText('Intercambio navideño 2026', W / 2, 150);
+  x.strokeStyle = 'rgba(59,34,12,.6)'; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 170, 190); x.lineTo(W / 2 + 170, 190); x.stroke();
+  x.font = '22px Cinzel, serif'; x.fillText('✦', W / 2, 190);
+  if (name !== '?') {
+    x.font = 'italic 40px "IM Fell English", serif'; x.fillText('El cáliz ha elegido a', W / 2, 300);
+    const words = name.split(' '); let f = 120;
+    const lines = words.length > 1 ? [words[0], words.slice(1).join(' ')] : words;
+    do { x.font = `${f}px "IM Fell English", serif`; f -= 4; } while (Math.max(...lines.map(l => x.measureText(l).width)) > W - 150);
+    lines.forEach((l, i) => x.fillText(l, W / 2, 440 + i * (f + 14) - (lines.length - 1) * (f + 14) / 2));
+    x.font = 'italic 30px "IM Fell English", serif'; x.fillText('Guárdalo en secreto', W / 2, 650);
+  } else {
+    x.font = 'italic 44px "IM Fell English", serif'; x.fillText('Un nombre ha sido elegido', W / 2, 320);
+    x.font = 'italic 30px "IM Fell English", serif'; x.fillText('Solo quien consultó al cáliz', W / 2, 400); x.fillText('puede leerlo', W / 2, 440);
+  }
+  // sello de cera con acebo
+  const sx = W / 2, sy = name !== '?' ? 790 : 640, R = name !== '?' ? 62 : 110;
+  x.fillStyle = '#7d0d16'; x.beginPath();
+  for (let i = 0; i <= 40; i++) { const a = i / 40 * 6.283, rr = R * (1 + (rnd() - .5) * .14); x.lineTo(sx + Math.cos(a) * rr, sy + Math.sin(a) * rr); } x.fill();
+  const sg2 = x.createRadialGradient(sx - R * .3, sy - R * .3, 2, sx, sy, R); sg2.addColorStop(0, '#d23a44'); sg2.addColorStop(1, '#8c111b');
+  x.fillStyle = sg2; x.beginPath(); x.arc(sx, sy, R * .8, 0, 7); x.fill();
+  x.strokeStyle = 'rgba(60,0,5,.6)'; x.lineWidth = 3; x.beginPath(); x.arc(sx, sy, R * .62, 0, 7); x.stroke();
+  x.fillStyle = 'rgba(70,0,8,.75)';
+  for (const s of [-1, 1]) { x.save(); x.translate(sx + s * R * .16, sy); x.rotate(s * .6); x.beginPath(); x.ellipse(0, -R * .12, R * .12, R * .3, 0, 0, 7); x.fill(); x.restore(); }
+  for (let k = 0; k < 3; k++) { x.beginPath(); x.arc(sx + (k - 1) * R * .12, sy + R * .2, R * .07, 0, 7); x.fill(); }
+  pTex.needsUpdate = true;
+  // brasas en el borde (emisión)
+  const b = bCan.getContext('2d'); b.fillStyle = '#000'; b.fillRect(0, 0, bCan.width, bCan.height);
+  b.save(); b.scale(.5, .5); b.lineWidth = 22; b.strokeStyle = '#fff'; b.filter = 'blur(6px)'; b.stroke(path); b.restore(); bTex.needsUpdate = true;
+}
+function bendParchment(t, curl, flutter) {
+  const a = pGeo.attributes.position.array;
+  for (let i = 0; i < a.length; i += 3) {
+    const x = pBase[i], y = pBase[i + 1];
+    a[i + 2] = curl * (x * x) * 1.6 + curl * 0.5 * (y / PH) * (y / PH) + flutter * Math.sin(y * 6 + x * 3 + t * 11) * 0.05;
+  }
+  pGeo.attributes.position.needsUpdate = true; pGeo.computeVertexNormals();
+}
+
+// ---------- postproceso: resplandor del fuego ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, cam));
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.5, 0.82);
+composer.addPass(bloom); composer.addPass(new OutputPass());
+
+// ---------- animación del cáliz ----------
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const T_BURST = 1.7, T_UP = 3.0, T_CLOSE = 4.9, DUR = 5.6;
+let anim = null, hold = null, burst = 0;
+function startAnim(s, elapsed) {
+  hideCard(); drawParchment(s.show);
+  anim = { s, t0: performance.now() / 1000 - elapsed, revealed: false };
+  hold = null; parch.visible = false; pMat.opacity = 1; busy = true; updateDock(); render();
+}
+const tmpR = new THREE.Vector3(); let camShift = 0, camDist = 9;
+const camQ = new THREE.Quaternion(), fwd = new THREE.Vector3(), up = new THREE.Vector3(), tmpV = new THREE.Vector3(), qSpin = new THREE.Quaternion();
+function closePose(out) {
+  camQ.setFromRotationMatrix(cam.matrixWorld); fwd.set(0, 0, -1).applyQuaternion(camQ); up.set(0, 1, 0).applyQuaternion(camQ);
+  const narrow = innerWidth < 760, d = narrow ? 4.1 : 3.5;
+  tmpR.set(1, 0, 0).applyQuaternion(camQ);
+  // a la altura de la vista del cáliz (la cámara está corrida a la derecha por el panel)
+  out.copy(cam.position).addScaledVector(fwd, d).addScaledVector(up, narrow ? 0.5 : 0.42).addScaledVector(tmpR, -camShift * d / camDist);
+  return camQ;
+}
+function runAnim(t, now) {
+  // el fuego se enciende rojo y crece
+  const heatUp = clamp01(t / 1.4), heatDown = clamp01((t - 3.4) / 2.2);
+  fireU.uHeat.value = ease(heatUp) * (1 - ease(heatDown));
+  if (t >= T_BURST && !anim.burst) { anim.burst = true; burst = 1; }
+  if (t < T_BURST) { parch.visible = false; return; }
+  parch.visible = true;
+  const p0 = new THREE.Vector3(0, RIM_Y + 0.1, 0), p1 = new THREE.Vector3(0.15, RIM_Y + 1.75, 0.2);
+  if (t < T_UP) {
+    const u = (t - T_BURST) / (T_UP - T_BURST), e = 1 - (1 - u) ** 3;
+    parch.position.lerpVectors(p0, p1, e);
+    parch.quaternion.setFromEuler(new THREE.Euler(0.4 * Math.sin(u * 9), (1 - e) * 14 + 0.3, 0.25 * Math.sin(u * 7)));
+    parch.scale.setScalar(0.25 + 0.75 * e);
+    pMat.emissiveIntensity = 2.2 * (1 - u * 0.5);
+    bendParchment(now, 0.35 * (1 - u), 1);
+  } else {
+    const u = clamp01((t - T_UP) / (T_CLOSE - T_UP)), e = ease(u);
+    const q = closePose(tmpV);
+    const mid = new THREE.Vector3().lerpVectors(p1, tmpV, 0.5).add(new THREE.Vector3(0, 0.45, 0));
+    const a = new THREE.Vector3().lerpVectors(p1, mid, e), b = new THREE.Vector3().lerpVectors(mid, tmpV, e);
+    parch.position.lerpVectors(a, b, e);
+    qSpin.setFromEuler(new THREE.Euler(0.4 * Math.sin(9), 0.3, 0.25 * Math.sin(7)));
+    parch.quaternion.slerpQuaternions(qSpin, q, e);
+    parch.position.y += Math.sin(now * 2) * 0.02 * e;
+    parch.scale.setScalar(1);
+    pMat.emissiveIntensity = 1.1 * (1 - e) + 0.15;
+    bendParchment(now, 0.25 * (1 - e) + 0.04, 1 - e * 0.85);
+  }
+  if (t >= T_CLOSE - 0.2 && !anim.revealed) { anim.revealed = true; reveal(anim.s, true); }
+  if (t >= DUR) { anim = null; hold = { t0: now }; busy = false; updateDock(); render(); }
+}
+function runHold(now) {
+  const q = closePose(tmpV);
+  parch.position.copy(tmpV); parch.position.y += Math.sin(now * 2) * 0.02; parch.quaternion.copy(q);
+  bendParchment(now, 0.04, 0.15); pMat.emissiveIntensity = 0.15 + 0.05 * Math.sin(now * 5);
+  if (hold.out) { // se va volando de regreso al cáliz
+    const u = clamp01((now - hold.out) / 0.9);
+    parch.position.lerp(new THREE.Vector3(0, RIM_Y + 0.2, 0), ease(u)); parch.scale.setScalar(1 - 0.8 * u); pMat.opacity = 1 - u;
+    pMat.emissiveIntensity = 0.2 + u * 2;
+    if (u >= 1) { hold = null; parch.visible = false; }
+  }
+}
 
 // ---------- cámara y bucle ----------
 const mouse = { x: 0, y: 0 };
 addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });
 function resize() {
-  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix();
+  bloom.resolution.set(w / 2, h / 2);
+  fireU.uProj.value = h * PR / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)));
 }
 addEventListener('resize', resize); resize();
 let last = performance.now() / 1000, sm = { x: 0, y: 0 };
 function frame() {
   const now = performance.now() / 1000, dt = Math.min(1 / 30, now - last); last = now;
-  let w = idleW;
-  if (anim) { const t = now - anim.t0; w = t < 0 ? idleW : omegaAt(t); if (t >= 0) runAnim(t); }
-  angle += w * dt; drum.rotation.x = angle;
-  for (let i = 0; i < 4; i++) physics(dt / 4, w);
+  fireU.uTime.value = now;
+  burst *= Math.exp(-dt * 2.2);
+  const t = anim ? now - anim.t0 : -1;
+  if (anim && t >= 0) runAnim(t, now); else if (!anim) fireU.uHeat.value *= Math.exp(-dt * 2);
+  const heat = fireU.uHeat.value;
+  fireU.uPower.value = 1 + heat * 0.55 + burst * 1.4 + Math.sin(now * 7) * 0.03;
+  const flick = 1 + Math.sin(now * 17) * 0.08 + Math.sin(now * 23.7) * 0.06;
+  fireLight.color.setRGB(0.35 + heat * 0.65, 0.65 - heat * 0.35, 1 - heat * 0.85);
+  fireLight.intensity = (6 + heat * 6 + burst * 18) * flick;
+  halo.material.color.copy(fireLight.color); halo.material.opacity = 0.16 + heat * 0.12 + burst * 0.3;
+  halo.scale.setScalar(1.8 + burst * 1.4 + heat * 0.5);
+  // velas
+  for (let i = 0; i < CANDLES; i++) { const c = candles[i], y = c.y + Math.sin(now * 0.7 + c.ph) * 0.12;
+    dm.makeTranslation(c.x, y, c.z); cBody.setMatrixAt(i, dm); cfPos[i * 3] = c.x; cfPos[i * 3 + 1] = y + 0.27; cfPos[i * 3 + 2] = c.z; }
+  cBody.instanceMatrix.needsUpdate = true; cfGeo.attributes.position.needsUpdate = true;
+  cFlames.material.size = 0.3 + Math.sin(now * 13) * 0.02;
   // cámara
-  const narrow = innerWidth < 760, wide = cam.aspect;
-  const dist = narrow ? 7.2 * Math.max(1, 0.85 / wide) : 6.8 * Math.max(1, 1.25 / wide);
+  const narrow = innerWidth < 760;
+  const dist = narrow ? 9.2 * Math.max(1, 0.8 / cam.aspect) : 8.8 * Math.max(1, 1.3 / cam.aspect);
   sm.x += (mouse.x - sm.x) * 0.04; sm.y += (mouse.y - sm.y) * 0.04;
-  const shiftX = narrow ? 0 : 0.55; // deja espacio al panel derecho
-  const zoom = anim ? Math.min(1, Math.max(0, (now - anim.t0 - 0.2) / 1.5)) * (now - anim.t0 < 6 ? 1 : 1 - Math.min(1, (now - anim.t0 - 6) / 1.5)) : 0;
-  const dd = dist * (1 - 0.12 * ease(zoom));
-  cam.position.set(Math.sin(now * 0.12) * 0.5 + sm.x * 1.6 + shiftX, 2.25 - sm.y * 0.8 + (narrow ? 0.6 : 0), dd);
-  cam.lookAt(TARGET.x + shiftX, TARGET.y + (narrow ? 0.1 : 0), 0);
+  const shiftX = narrow ? 0 : 0.6;
+  camShift = shiftX; camDist = dist;
+  const zoom = anim ? clamp01(t / 1.5) * (1 - clamp01((t - 2.6) / 1.2)) : 0;
+  const dd = dist * (1 - 0.14 * ease(zoom));
+  cam.position.set(Math.sin(now * 0.1) * 0.5 + sm.x * 1.4 + shiftX, 2.7 - sm.y * 0.7 + (narrow ? 0.4 : 0) + zoom * 0.3, dd);
+  cam.lookAt(TARGET.x + shiftX, TARGET.y + (narrow ? 0.25 : 0) + zoom * 0.35, 0);
   cam.updateMatrixWorld();
+  if (hold) runHold(now);
   const a = sg.attributes.position.array;
-  for (let i = 0; i < snowN; i++) { a[i * 3 + 1] -= dt * (0.25 + (i % 7) * 0.05); a[i * 3] += Math.sin(now + i) * dt * 0.08; if (a[i * 3 + 1] < 0) a[i * 3 + 1] = 7; }
+  for (let i = 0; i < snowN; i++) { a[i * 3 + 1] -= dt * (0.22 + (i % 7) * 0.05); a[i * 3] += Math.sin(now + i) * dt * 0.08; if (a[i * 3 + 1] < 0) a[i * 3 + 1] = 8; }
   sg.attributes.position.needsUpdate = true;
-  renderer.render(scene, cam); drawFx();
+  composer.render();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
 // ---------- interfaz ----------
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-let me = null;            // { name, phone, recibe? } — el registro propio
-let uid = null, isAdmin = false;
-let db = null, room = null, ref = null, myRef = null;
+let me = null;    // { name, phone, gustos[], recibe? }
+let uid = null, fb = null, wish = null, unWish = null;
+const localWish = {};
 const spun = n => state.givers.includes(n);
-const waText = (name, recibe) => `🎄 Intercambio navideño 2026\n${name.split(' ')[0]}, te tocó regalarle a: *${recibe}* 🎁\n¡Guárdalo en secreto!`;
-const waLink = (phone, name, recibe) => `https://wa.me/${phone}?text=${encodeURIComponent(waText(name, recibe))}`;
-
+const first = n => n.split(' ')[0];
+const URL_SITE = location.origin + location.pathname;
+const cleanG = a => (Array.isArray(a) ? a : []).filter(v => typeof v === 'string').map(v => v.trim().slice(0, 80)).filter(Boolean).slice(0, 3);
+function waText() {
+  const ideas = wish && wish.length ? `Sus ideas de regalo:\n${wish.map(g => `• ${g}`).join('\n')}` : `Todavía no registra sus ideas de regalo. Para verlas cuando las ponga, vuelve a abrir la página desde este celular:\n${URL_SITE}`;
+  return `🎄🔥 *El Cáliz de Fuego* · Intercambio navideño 2026\n${first(me.name)}, el cáliz eligió a: *${me.recibe}* 🎁\n\n${ideas}\n\n⚠️ Regalo mínimo de ${MIN} pesos.\n🤫 ¡Guárdalo en secreto!`;
+}
+const waLink = () => `https://wa.me/${me.phone}?text=${encodeURIComponent(waText())}`;
+function ideasHTML() {
+  return wish && wish.length ? wish.map(g => `<li>${esc(g)}</li>`).join('') : '';
+}
 function render() {
-  const n = state.givers.length;
-  $('#pcount').textContent = `${n} de ${NAMES.length} ya giraron`;
-  $('#list').innerHTML = NAMES.map((name, i) => {
-    const mine = me && me.name === name;
-    return `<li class="${mine ? 'me' : ''}"><span class="dot" style="background:${COLORS[i % 4]}"></span><span>${esc(name)}</span>${mine ? '<span class="n">tú</span>' : ''}</li>`;
+  $('#pcount').textContent = `${state.givers.length} de ${NAMES.length} ya tienen su pergamino`;
+  $('#list').innerHTML = NAMES.map(n => {
+    const mine = me && me.name === n;
+    return `<li class="${mine ? 'me' : ''}"><span>${esc(n)}</span>${mine ? '<span class="n">tú</span>' : ''}</li>`;
   }).join('');
-  const mine = me && spun(me.name) && me.recibe && !(anim && !anim.revealed);
-  $('#mine').hidden = !mine;
-  if (mine) {
+  const showMine = me && me.recibe && spun(me.name) && !anim && !$('#card').classList.contains('on');
+  $('#mine').hidden = !showMine;
+  if (me && me.recibe) {
     $('#mineName').textContent = me.recibe;
-    $('#mineWa').href = waLink(me.phone, me.name, me.recibe);
+    const none = !(wish && wish.length);
+    for (const el of [$('#mineIdeas'), $('#cardIdeas')]) { el.innerHTML = none ? `<li>Aún no registra sus ideas de regalo. Aparecerán aquí cuando las ponga.</li>` : ideasHTML(); el.classList.toggle('none', none); }
+    $('#mineWa').href = $('#cardWa').href = waLink();
   }
-  if (isAdmin) renderAdmin();
 }
 function updateDock() {
-  const all = state.givers.length >= NAMES.length;
-  const sp = $('#spin');
+  const all = state.givers.length >= NAMES.length, sp = $('#spin');
   sp.hidden = false; sp.disabled = busy;
-  if (busy) sp.textContent = 'Girando…';
+  if (busy) sp.textContent = 'El cáliz está eligiendo…';
   else if (!me) sp.textContent = 'Entrar al intercambio';
-  else if (!spun(me.name)) sp.textContent = `Girar mi tómbola, ${me.name.split(' ')[0]}`;
+  else if (!spun(me.name)) sp.textContent = `Que el cáliz elija, ${first(me.name)}`;
   else sp.hidden = true;
   if (all && !me) sp.hidden = true;
-  $('#adminBtn').hidden = !isAdmin;
-  $('#status').textContent = busy ? (anim && me && anim.s.giver === me.name ? 'Girando tu tómbola…' : 'Alguien está girando…') :
+  $('#editBtn').hidden = !me || busy;
+  $('#status').textContent = busy ? (anim && me && anim.s.giver === me.name ? 'El cáliz está eligiendo tu nombre…' : 'Alguien está consultando al cáliz…') :
     all ? '¡Todos ya tienen a quién regalarle!' :
-    !me ? 'Elige tu nombre y deja tu WhatsApp para girar' :
-    spun(me.name) ? 'Ya giraste. Los demás verán sus giros aquí en vivo' :
-    shared ? 'Tu resultado solo lo verás tú' : 'Modo local: solo se ve en esta pantalla';
+    !me ? 'Elige tu nombre, deja tu WhatsApp y tus ideas de regalo' :
+    spun(me.name) ? '' :
+    shared ? 'Lo que te toque solo lo verás tú' : 'Modo de prueba: solo se ve en esta pantalla';
+  $('#status').hidden = !$('#status').textContent;
 }
 function reveal(s, fresh) {
   const mineNow = me && s.giver === me.name && me.recibe;
-  $('#ord').textContent = mineNow ? 'Tu intercambio navideño' : 'Giro en secreto';
-  $('#who').innerHTML = mineNow ? `<em>le regalas a</em><span>${esc(me.recibe)}</span>` : `<span>Alguien más</span><em>ya sabe a quién le regala</em>`;
-  $('#note').textContent = mineNow ? 'Es secreto: nadie más lo puede ver. Toca el botón para que te llegue a tu WhatsApp.' : 'Quién giró y a quién le tocó solo lo sabe esa persona.';
+  $('#ord').textContent = mineNow ? 'Le regalas a' : 'Consulta secreta';
+  $('#who').textContent = mineNow ? me.recibe : 'Alguien más ya sabe a quién le regala';
+  $('#who').style.fontSize = mineNow ? '' : '24px';
+  $('#cardIdeas').hidden = !mineNow;
+  $('#note').textContent = mineNow ? `Regalo mínimo de ${MIN} pesos. Es secreto: nadie más lo ve. Envíatelo para tenerlo en tu WhatsApp.` : 'Quién fue y a quién le tocó solo lo sabe esa persona.';
   $('#cardWa').hidden = !mineNow;
-  if (mineNow) $('#cardWa').href = waLink(me.phone, me.name, me.recibe);
-  $('#card').classList.add('on'); if (fresh) confetti();
+  $('#card').classList.add('on'); document.body.classList.add('cardon');
+  if (mineNow) watchWish();
   render();
 }
-function hideCard() { $('#card').classList.remove('on'); }
+function hideCard() {
+  if (!$('#card').classList.contains('on')) return;
+  $('#card').classList.remove('on'); document.body.classList.remove('cardon');
+  if (hold && !hold.out) hold.out = performance.now() / 1000;
+  render();
+}
 $('#close').onclick = hideCard;
 
-function clean(s) { // datos compartidos: validar todo
+function clean(s) {
   const list = a => [...new Set((Array.isArray(a) ? a : []).filter(n => NAMES.includes(n)))];
   return { round: typeof s.round === 'number' ? s.round : 0, startAt: +s.startAt || 0, giver: NAMES.includes(s.giver) ? s.giver : null,
     inscritos: list(s.inscritos), givers: list(s.givers), taken: list(s.taken) };
@@ -471,182 +542,151 @@ function apply(raw, elapsedOverride) {
   if (s.round < seenRound) return;
   seenRound = s.round; state = s;
   const el = elapsedOverride ?? (Date.now() - s.startAt) / 1000;
-  if (isNew && !firstLoad && s.giver && el < DUR(1) && el > -6 || isNew && firstLoad && s.giver && el < DUR(1) && el > 0) {
+  if (s.giver && isNew && el < DUR && (firstLoad ? el > 0 : el > -6)) {
     s.show = me && s.giver === me.name && me.recibe ? me.recibe : '?';
     startAnim(s, el);
-  } else if (!anim) { busy = false; render(); updateDock(); }
-  else render();
+  } else { if (!anim) busy = false; render(); updateDock(); }
 }
 
-// ---------- registro ----------
-function openJoin() {
-  $('#jname').innerHTML = '<option value="">Elige tu nombre…</option>' + NAMES.map(n => `<option>${esc(n)}</option>`).join('');
-  $('#jerr').textContent = ''; $('#join').classList.add('on'); $('#jname').focus();
+// ---------- ideas del destinatario (en vivo) ----------
+function watchWish() {
+  if (!me || !me.recibe || unWish) return;
+  if (fb) unWish = fb.F.onSnapshot(fb.F.doc(fb.db, 'deseos', me.recibe), s => {
+    const d = s.exists() ? s.data() : null; wish = d ? cleanG(d.gustos) : null; render();
+  }, () => {});
+  else { unWish = true; wish = localWish[me.recibe] || null; render(); }
+}
+
+// ---------- registro y edición de ideas ----------
+let editMode = false;
+function openJoin(edit) {
+  editMode = !!edit;
+  $('#jform').toggleAttribute('data-edit', editMode);
+  $('#jt').textContent = editMode ? 'Mis ideas de regalo' : '¿Quién eres?';
+  $('#jgo').textContent = editMode ? 'Guardar ideas' : 'Entrar';
+  $('#jskip').textContent = editMode ? 'Cancelar' : 'Solo quiero mirar';
+  if (!editMode) $('#jname').innerHTML = '<option value="">Elige tu nombre…</option>' + NAMES.map(n => `<option>${esc(n)}</option>`).join('');
+  const g = (me && me.gustos) || [];
+  ['#g1', '#g2', '#g3'].forEach((id, i) => $(id).value = g[i] || '');
+  $('#jerr').textContent = ''; $('#join').classList.add('on');
+  (editMode ? $('#g1') : $('#jname')).focus();
 }
 $('#jskip').onclick = () => $('#join').classList.remove('on');
+$('#editBtn').onclick = () => openJoin(true);
 function normPhone(v) {
   const d = v.replace(/\D/g, '');
   if (d.length === 10) return '52' + d;
   if (d.length >= 11 && d.length <= 15) return d;
   return null;
 }
-let fb = null; // { db, est, mine, runTransaction, doc, setDoc } cuando corre con Firebase
-// fn(cur) es pura: devuelve { next, mine }. Se escribe todo junto o nada.
-async function txn(ttl, fn) {
-  if (fb) {
-    return fb.runTransaction(fb.db, async tx => {
-      const s = await tx.get(fb.est);
-      const r = fn(clean(s.exists() ? s.data() : {}));
-      if (r.mine) tx.set(fb.mine, r.mine);
-      tx.set(fb.est, r.next);
-      return r;
-    });
-  }
-  return withLease(ttl, async cur => {
-    const r = fn(cur);
-    if (r.mine && myRef) await myRef.set(r.mine);
-    if (ref) await ref.set(r.next);
-    if (r.next.giver && r.next.startAt) try { room?.emit('spin', { ...r.next, sentAt: Date.now() }); } catch {}
+// fn(cur) es pura: devuelve { next, mine, wish }. En Firebase se escribe todo junto o nada.
+async function txn(fn) {
+  if (fb) return fb.F.runTransaction(fb.db, async tx => {
+    const s = await tx.get(fb.est);
+    const r = fn(clean(s.exists() ? s.data() : {}));
+    if (r.mine) tx.set(fb.mine, r.mine, { merge: true });
+    if (r.wish) tx.set(fb.F.doc(fb.db, 'deseos', r.wish.name), { uid, gustos: r.wish.gustos, at: Date.now() });
+    tx.set(fb.est, r.next);
     return r;
   });
-}
-async function withLease(ttl, fn) { // turno exclusivo sobre el estado compartido
-  if (!ref) return fn(state);
-  for (let i = 0; i < 14; i++) {
-    let r; try { r = await ref.acquire({ holder: uid || 'anon', ttlMs: ttl }); } catch (e) { throw e; }
-    if (r.acquired) { const snap = await ref.get(); return fn(clean(snap.exists ? snap.data() : {})); }
-    $('#status').textContent = 'Alguien más está girando, espera unos segundos…';
-    await sleep(1000);
-  }
-  throw { code: 'busy' };
+  const r = fn(state); if (r.wish) localWish[r.wish.name] = r.wish.gustos; return r;
 }
 $('#jform').onsubmit = async e => {
   e.preventDefault();
+  const gustos = cleanG([$('#g1').value, $('#g2').value, $('#g3').value]);
+  if (editMode) {
+    if (!gustos.length) return $('#jerr').textContent = 'Escribe al menos una idea de regalo.';
+    $('#jgo').disabled = true; $('#jerr').textContent = 'Guardando…';
+    try {
+      if (fb) {
+        await fb.F.setDoc(fb.mine, { gustos }, { merge: true });
+        await fb.F.setDoc(fb.F.doc(fb.db, 'deseos', me.name), { uid, gustos, at: Date.now() });
+      } else localWish[me.name] = gustos;
+      me.gustos = gustos; $('#join').classList.remove('on');
+      $('#status').hidden = false; $('#status').textContent = 'Listo: tus ideas se actualizaron.';
+    } catch { $('#jerr').textContent = 'No se pudo guardar. Intenta de nuevo.'; }
+    $('#jgo').disabled = false; return;
+  }
   const name = $('#jname').value, phone = normPhone($('#jphone').value);
   if (!NAMES.includes(name)) return $('#jerr').textContent = 'Elige tu nombre de la lista.';
   if (!phone) return $('#jerr').textContent = 'Escribe tu WhatsApp a 10 dígitos.';
+  if (!gustos.length) return $('#jerr').textContent = `Escribe al menos una idea de regalo (mínimo ${MIN} pesos).`;
   $('#jgo').disabled = true; $('#jerr').textContent = 'Guardando…';
   try {
-    const r = await txn(4000, cur => {
+    const r = await txn(cur => {
       if (cur.inscritos.includes(name)) throw { code: 'taken' };
-      return { mine: { name, phone, at: Date.now() }, next: { ...cur, inscritos: [...cur.inscritos, name] } };
+      return { mine: { name, phone, gustos, at: Date.now() }, wish: { name, gustos }, next: { ...cur, inscritos: [...cur.inscritos, name] } };
     });
-    me = r.mine; apply(r.next); $('#jerr').textContent = '';
+    me = { name, phone, gustos }; apply(r.next); $('#jerr').textContent = '';
     $('#join').classList.remove('on');
   } catch (err) {
-    $('#jerr').textContent = err && err.code === 'taken' ? 'Ese nombre ya está registrado. Si eres tú, entra desde el mismo celular o navegador donde te registraste.' :
-      err && err.code === 'invalid_argument' ? 'No tienes permiso para inscribirte. Pide a quien organiza acceso de «Colaborador».' :
-      'No se pudo guardar. Intenta de nuevo.';
+    $('#jerr').textContent = err && err.code === 'taken' ? 'Ese nombre ya está registrado. Si eres tú, entra desde el mismo celular o navegador donde te registraste.' : 'No se pudo guardar. Intenta de nuevo.';
   }
   $('#jgo').disabled = false; updateDock();
 };
 
-// ---------- giro propio ----------
+// ---------- consulta al cáliz (una sola vez) ----------
+const reserved = new Set(Object.values(FIX));
+const ok = (g, r) => g !== r && (FIX[g] ? FIX[g] === r : !reserved.has(r));
+function feasible(gs, rs) { // ¿se puede completar el intercambio con los que faltan? (emparejamiento bipartito)
+  const m = new Map();
+  const aug = (g, seen) => { for (const r of rs) if (ok(g, r) && !seen.has(r)) { seen.add(r); if (!m.has(r) || aug(m.get(r), seen)) { m.set(r, g); return true; } } return false; };
+  return gs.every(g => aug(g, new Set()));
+}
 function pick(pool) { const r = new Uint32Array(1); crypto.getRandomValues(r); return pool[r[0] % pool.length]; }
+function choose(cur, who) {
+  const free = NAMES.filter(n => !cur.taken.includes(n));
+  const rest = NAMES.filter(n => !cur.givers.includes(n) && n !== who);
+  let cand = free.filter(r => ok(who, r) && feasible(rest, free.filter(x => x !== r)));
+  if (!cand.length) cand = free.filter(r => r !== who); // respaldo: nunca a sí mismo
+  return cand.length ? pick(cand) : null;
+}
 async function spin() {
   if (busy) return;
   if (!me) return openJoin();
   if (spun(me.name)) return;
   busy = true; updateDock();
   try {
-    const r = await txn(13000, cur => {
+    const r = await txn(cur => {
       if (cur.givers.includes(me.name)) throw { code: 'done' };
-      const free = NAMES.filter(n => !cur.taken.includes(n));
-      const left = NAMES.filter(n => !cur.givers.includes(n));
-      let cand = free.filter(n => n !== me.name);
-      // si solo quedan dos por girar y el otro sigue libre, hay que tomarlo (si no, se quedaría consigo mismo)
-      if (left.length === 2) { const h = left.find(n => n !== me.name); if (free.includes(h)) cand = [h]; }
-      if (!cand.length) throw { code: 'none' };
-      const recibe = pick(cand);
-      return { mine: { name: me.name, phone: me.phone, recibe, at: Date.now() },
+      const recibe = choose(cur, me.name);
+      if (!recibe) throw { code: 'none' };
+      return { mine: { recibe, spunAt: Date.now() },
         next: { ...cur, round: cur.round + 1, startAt: Date.now() + 900, giver: me.name,
           inscritos: cur.inscritos.includes(me.name) ? cur.inscritos : [...cur.inscritos, me.name],
           givers: [...cur.givers, me.name], taken: [...cur.taken, recibe] } };
     });
-    me = r.mine; busy = false; apply(r.next, -0.9);
+    me = { ...me, recibe: r.mine.recibe }; busy = false; watchWish(); apply(r.next, -0.9);
   } catch (err) {
-    busy = false; updateDock();
-    $('#status').textContent = err && err.code === 'done' ? 'Ya giraste: solo se puede una vez.' :
-      err && err.code === 'invalid_argument' ? 'No tienes permiso para girar. Pide acceso de «Colaborador».' :
-      err && err.code === 'busy' ? 'La tómbola está ocupada, intenta de nuevo.' : 'No se pudo girar. Intenta de nuevo.';
+    busy = false; updateDock(); $('#status').hidden = false;
+    $('#status').textContent = err && err.code === 'done' ? 'Ya consultaste al cáliz: solo se puede una vez.' : 'No se pudo consultar al cáliz. Intenta de nuevo.';
   }
 }
 $('#spin').onclick = spin;
-
-// ---------- panel de quien organiza ----------
-function renderAdmin() {
-  const i = state.inscritos.length, g = state.givers.length;
-  $('#atable').innerHTML = `<tr><td>Inscritos</td><td>${i} de ${NAMES.length}</td></tr><tr><td>Ya giraron</td><td>${g} de ${NAMES.length}</td></tr><tr><td>Faltan por girar</td><td>${NAMES.length - g}</td></tr>`;
-}
-$('#adminBtn').onclick = () => { renderAdmin(); $('#admin').classList.add('on'); };
-$('#aclose').onclick = () => $('#admin').classList.remove('on');
-$('#reset').onclick = async () => {
-  if (!$('#rconfirm').checked) { $('#rmsg').textContent = 'Marca la casilla para confirmar.'; return; }
-  try {
-    await withLease(4000, async cur => {
-      const next = { ...cur, round: cur.round + 1, startAt: 0, giver: null, givers: [], taken: [] };
-      if (ref) await ref.set(next);
-      try { room?.emit('spin', { ...next, sentAt: Date.now() }); } catch {}
-      apply(next);
-    });
-    if (me) me = { name: me.name, phone: me.phone };
-    $('#rmsg').textContent = 'Listo: todos pueden volver a girar. Las inscripciones se conservan.'; $('#rconfirm').checked = false; render(); updateDock();
-  } catch { $('#rmsg').textContent = 'No se pudo reiniciar.'; }
-};
 render(); updateDock();
 
+// ---------- conexión ----------
 async function startFirebase() {
   const V = 'https://www.gstatic.com/firebasejs/10.12.4/';
   const [{ initializeApp }, A, F] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')]);
-  const app = initializeApp(FIREBASE), auth = A.getAuth(app), db2 = F.getFirestore(app);
+  const app = initializeApp(FIREBASE), auth = A.getAuth(app), db = F.getFirestore(app);
   const cred = await A.signInAnonymously(auth); // cada navegador = una persona
   uid = cred.user.uid; shared = true;
-  fb = { db: db2, est: F.doc(db2, 'tombola', 'estado'), mine: F.doc(db2, 'users', uid), runTransaction: F.runTransaction };
+  fb = { F, db, est: F.doc(db, 'tombola', 'estado'), mine: F.doc(db, 'users', uid) };
   try { const s = await F.getDoc(fb.mine); const d = s.exists() ? s.data() : null;
-    if (d && NAMES.includes(d.name) && typeof d.phone === 'string') me = { name: d.name, phone: d.phone.replace(/\D/g, ''), recibe: NAMES.includes(d.recibe) ? d.recibe : undefined };
+    if (d && NAMES.includes(d.name) && typeof d.phone === 'string')
+      me = { name: d.name, phone: d.phone.replace(/\D/g, ''), gustos: cleanG(d.gustos), recibe: NAMES.includes(d.recibe) ? d.recibe : undefined };
   } catch {}
+  if (me && me.recibe) watchWish();
   let firstSnap = true;
   F.onSnapshot(fb.est, snap => {
     if (snap.metadata.hasPendingWrites) return;
     apply(snap.exists() ? snap.data() : { round: 0 });
     if (firstSnap) { firstSnap = false; updateDock(); if (!me && state.givers.length < NAMES.length) openJoin(); }
-  }, () => { $('#status').textContent = 'Se perdió la conexión con el sorteo. Recarga la página.'; });
+  }, () => { $('#status').hidden = false; $('#status').textContent = 'Se perdió la conexión con el cáliz. Recarga la página.'; });
 }
-
-(async () => {
-  const cl = window.claude;
-  const local = () => { $('#status').textContent = ''; apply({ round: 0 }); updateDock(); };
-  const timer = setTimeout(() => { if (seenRound === -1) local(); }, 10000);
-  if (!cl?.use) {
-    if (FIREBASE.apiKey) { clearTimeout(timer); return startFirebase().catch(() => { $('#status').textContent = 'No se pudo conectar con el sorteo. Recarga la página.'; }); }
-    clearTimeout(timer); return local();
-  }
-  db = await cl.use('db');
-  if (!db) { clearTimeout(timer); return local(); }
-  shared = true; ref = db.doc('tombola/estado');
-  const user = await cl.use('user');
-  try { uid = user ? await user.id() : null; } catch {}
-  try { isAdmin = user ? (await user.canEdit()) === true : false; } catch {}
-  if (uid) {
-    myRef = db.doc('data/users/' + uid + '/registro');
-    try { const s = await myRef.get(); const d = s.exists ? s.data() : null;
-      if (d && NAMES.includes(d.name) && typeof d.phone === 'string') me = { name: d.name, phone: d.phone.replace(/\D/g, ''), recibe: NAMES.includes(d.recibe) ? d.recibe : undefined };
-    } catch {}
-  }
-  ref.onSnapshot(snap => {
-    if (snap.metadata.fromCache) return;
-    clearTimeout(timer);
-    apply(snap.exists ? snap.data() : { round: 0 });
-    if (seenRound === 0 && !me && !snap.exists) updateDock();
-  }, () => { clearTimeout(timer); if (seenRound === -1) local(); });
-  room = await cl.use('room');
-  if (room) {
-    room.on('spin', d => { const data = d?.data ?? d; if (data && typeof data.sentAt === 'number' && typeof data.startAt === 'number') apply(data, -(data.startAt - data.sentAt) / 1000); });
-    room.presence({ here: 1 });
-    room.onPeers(p => { const n = Array.isArray(p) ? p.length : 0; $('#live').hidden = n < 1; $('#peers').textContent = n === 1 ? '1 persona viendo' : `${n} personas viendo`; });
-  }
-  if (!me && state.givers.length < NAMES.length) openJoin();
-})();
+if (LOCAL || !FIREBASE.apiKey) { apply({ round: 0 }); openJoin(); }
+else startFirebase().catch(() => { $('#status').hidden = false; $('#status').textContent = 'No se pudo conectar con el cáliz. Recarga la página.'; });
 </script>
 </body>
 </html>
